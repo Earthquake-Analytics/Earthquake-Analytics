@@ -7,9 +7,9 @@ import warnings
 
 import pandas as pd
 import streamlit as st
-from sklearn.tree import _tree, plot_tree
+from sklearn.tree import _tree
 
-from dashboard.components.chrome import page_header
+from dashboard.components.chrome import metric_row, page_header, section_heading
 from dashboard.utils.data import PROJECT_ROOT, load_page_data, load_page_report
 
 
@@ -53,8 +53,7 @@ def _model_input(frame: pd.DataFrame, model) -> pd.DataFrame:
     numeric = {"depth", "latitude", "longitude", "Month", "Hour"}
     for feature in features:
         if feature in numeric:
-            column = feature
-            values = pd.to_numeric(frame[column], errors="coerce").dropna()
+            values = pd.to_numeric(frame[feature], errors="coerce").dropna()
             default = float(values.median()) if not values.empty else 0.0
             minimum = float(values.min()) if not values.empty else 0.0
             maximum = float(values.max()) if not values.empty else 1.0
@@ -159,6 +158,7 @@ def render() -> None:
         "Decision Tree Explorer",
         "Inspect and query the existing trained magnitude-band classifier. "
         "No replacement tree or synthetic example is trained here.",
+        eyebrow="Interactive Model Inspection",
     )
     frame = load_page_data()
     report = load_page_report("decision_tree/decision_tree_metrics.json")
@@ -206,82 +206,97 @@ def render() -> None:
     else:
         root_gain = 0.0
 
-    metric_row = st.columns(4)
-    metric_row[0].metric("Tree nodes", f"{tree.node_count:,}")
-    metric_row[1].metric("Tree depth", f"{tree.max_depth}")
-    metric_row[2].metric("Leaf nodes", f"{tree.n_leaves:,}")
-    metric_row[3].metric("Root entropy", f"{root_entropy:.4f} bits")
+    metric_row(
+        [
+            ("Tree Nodes", f"{tree.node_count:,}", "Total decision and leaf nodes in the saved tree."),
+            ("Tree Depth", f"{tree.max_depth}", "Maximum path depth from root to leaf."),
+            ("Leaf Nodes", f"{tree.n_leaves:,}", "Terminal prediction leaves."),
+            ("Root Entropy", f"{root_entropy:.4f} bits", "Shannon entropy of the training distribution at node 0."),
+        ]
+    )
 
-    summary, formulas = st.columns([1.2, 1])
+    st.write("")
+    summary, formulas = st.columns([1.2, 1], gap="large")
     with summary:
-        st.subheader("Model and target")
-        st.write(
-            "The saved scikit-learn pipeline classifies the `MagnitudeBand` of "
-            "a recorded catalog event using depth, coordinates, UTC month/hour, "
-            "event type, network, project region, and day/night band."
-        )
-        st.write(
-            f"Root node: **node 0** · splitting feature: "
-            f"`{model.named_steps['preprocessor'].get_feature_names_out()[tree.feature[0]]}` "
-            f"· threshold: `{tree.threshold[0]:.4g}`."
-        )
-        st.write(
-            f"Root weighted information gain from the trained split: "
-            f"**{root_gain:.4f} bits**. This value is computed from the "
-            "saved tree's node sample weights and entropy impurities."
-        )
-        st.write(
-            "**Internal nodes** apply binary threshold rules; **leaf nodes** "
-            "contain the class distribution and predicted class. Splitting "
-            "stops according to the fitted tree's learned structure and "
-            "`min_samples_leaf=5`."
-        )
+        with st.container(border=True):
+            st.markdown('<p class="ea-card-title">Model & Target</p>', unsafe_allow_html=True)
+            st.write(
+                "The saved scikit-learn pipeline classifies the `MagnitudeBand` of "
+                "a recorded catalog event using depth, coordinates, UTC month/hour, "
+                "event type, network, project region, and day/night band."
+            )
+            st.write(
+                f"Root node: **node 0** · splitting feature: "
+                f"`{model.named_steps['preprocessor'].get_feature_names_out()[tree.feature[0]]}` "
+                f"· threshold: `{tree.threshold[0]:.4g}`."
+            )
+            st.write(
+                f"Root weighted information gain from the trained split: "
+                f"**{root_gain:.4f} bits**. This value is computed from the "
+                "saved tree's node sample weights and entropy impurities."
+            )
+            st.write(
+                "**Internal nodes** apply binary threshold rules; **leaf nodes** "
+                "contain the class distribution and predicted class. Splitting "
+                "stops according to the fitted tree's learned structure and "
+                "`min_samples_leaf=5`."
+            )
+
     with formulas:
-        st.subheader("Splitting criteria")
-        st.latex(r"H(S)=-\sum_i p(i)\log_2 p(i)")
-        st.latex(r"IG=H(\text{parent})-\sum_j \frac{|S_j|}{|S|}H(S_j)")
-        st.write(
-            "The selected model uses entropy. Grid search tested Gini and "
-            "entropy; Gini impurity is "
-            r"$G(S)=1-\sum_i p(i)^2$"
-            " and was not selected for this saved artifact."
-        )
-        st.info(
-            "This is scikit-learn's binary CART-style tree with entropy "
-            "splitting. The criterion name does not make it ID3 or C4.5; "
-            "no separate ID3/C4.5 implementation was found."
-        )
+        with st.container(border=True):
+            st.markdown('<p class="ea-card-title">Splitting Criteria</p>', unsafe_allow_html=True)
+            st.latex(r"H(S)=-\sum_i p(i)\log_2 p(i)")
+            st.latex(r"IG=H(\text{parent})-\sum_j \frac{|S_j|}{|S|}H(S_j)")
+            st.write(
+                "The selected model uses entropy. Grid search tested Gini and "
+                "entropy; Gini impurity is "
+                r"$G(S)=1-\sum_i p(i)^2$"
+                " and was not selected for this saved artifact."
+            )
+            st.info(
+                "This is scikit-learn's binary CART-style tree with entropy "
+                "splitting. The criterion name does not make it ID3 or C4.5; "
+                "no separate ID3/C4.5 implementation was found."
+            )
 
-    st.subheader("Actual trained tree visualization")
-    if TREE_IMAGE_PATH.is_file():
-        st.image(str(TREE_IMAGE_PATH), caption="Existing visualization generated from the saved trained pipeline.", use_container_width=True)
-    else:
-        st.warning("The saved project tree visualization is missing.")
+    st.write("")
+    section_heading("Trained Tree Visualization")
+    with st.container(border=True):
+        if TREE_IMAGE_PATH.is_file():
+            st.image(
+                str(TREE_IMAGE_PATH),
+                caption="Existing visualization generated from the saved trained pipeline.",
+                width="stretch",
+            )
+        else:
+            st.warning("The saved project tree visualization is missing.")
 
-    st.subheader("Interactive prediction using the saved model")
-    st.caption(
-        "Change the observed model inputs below. Values are constrained to "
-        "the cleaned dataset's numeric ranges and categories."
+    st.write("")
+    section_heading(
+        "Interactive Prediction (Saved Model)",
+        "Adjust observed catalog inputs within the cleaned dataset's numeric ranges and categories.",
     )
-    input_frame = _interactive_input(frame, model)
-    prediction = model.predict(input_frame)[0]
-    probabilities = model.predict_proba(input_frame)[0]
-    st.success(f"Saved tree prediction: **{prediction}**")
-    probability_frame = pd.DataFrame(
-        {"Magnitude band": classifier.classes_, "Probability": probabilities}
-    ).sort_values("Probability", ascending=False)
-    left, right = st.columns([1, 1.2])
-    left.dataframe(
-        probability_frame.style.format({"Probability": "{:.3f}"}),
-        hide_index=True,
-        use_container_width=True,
-    )
-    with right:
-        st.markdown("**Decision path through the fitted tree**")
-        for step in _prediction_path(model, input_frame):
-            st.write(step)
+    with st.container(border=True):
+        input_frame = _interactive_input(frame, model)
+        prediction = model.predict(input_frame)[0]
+        probabilities = model.predict_proba(input_frame)[0]
+        st.success(f"Saved tree prediction: **{prediction}**")
+        probability_frame = pd.DataFrame(
+            {"Magnitude band": classifier.classes_, "Probability": probabilities}
+        ).sort_values("Probability", ascending=False)
+        left, right = st.columns([1, 1.2], gap="large")
+        left.dataframe(
+            probability_frame.style.format({"Probability": "{:.3f}"}),
+            hide_index=True,
+            width="stretch",
+        )
+        with right:
+            st.markdown("**Decision path through the fitted tree**")
+            for step in _prediction_path(model, input_frame):
+                st.write(step)
 
-    st.subheader("Recorded holdout results")
+    st.write("")
+    section_heading("Recorded Holdout Results")
     evaluation = report["evaluation"]
     st.dataframe(
         pd.DataFrame(
@@ -294,7 +309,7 @@ def render() -> None:
             ]
         ).style.format({"Value": "{:.4f}"}),
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
     )
     st.caption(
         "The Great (≥8.0) class has one record, assigned to training; "

@@ -1,2 +1,22 @@
 [server]
-address = "127.0.0.1"
+headless = true
+
+[theme]
+base = "light"
+primaryColor = "#2563eb"
+backgroundColor = "#f4f6fa"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#0f172a"
+borderColor = "#dce3ec"
+dataframeBorderColor = "#dce3ec"
+dataframeHeaderBackgroundColor = "#eef2f8"
+dataframeHeaderTextColor = "#0f213a"
+baseRadius = "0.625rem"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#0f213a"
+secondaryBackgroundColor = "#162d4d"
+textColor = "#f8fafc"
+primaryColor = "#3b82f6"
+borderColor = "#243b5e"

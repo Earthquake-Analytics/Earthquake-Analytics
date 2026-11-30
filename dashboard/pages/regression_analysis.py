@@ -4,7 +4,13 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from dashboard.components.chrome import page_header, render_svg
+from dashboard.components.chrome import (
+    metric_row,
+    page_header,
+    render_svg,
+    section_heading,
+    style_plotly_figure,
+)
 from dashboard.utils.data import PROJECT_ROOT, load_page_report
 
 
@@ -47,6 +53,7 @@ def render() -> None:
         "Regression Analysis",
         "Reported metrics and diagnostics are read from the existing 2025 holdout "
         "experiment; this page does not retrain models or synthesize scores.",
+        eyebrow="Retrospective Magnitude Estimation",
     )
     report = load_page_report("regression_analysis.json")
     if report is None:
@@ -84,73 +91,90 @@ def render() -> None:
         f"({report['train_rows']:,} events) · Holdout: UTC "
         f"{report['test_year_utc']} ({report['test_rows']:,} events)"
     )
-    values = [
-        ("Lowest holdout RMSE", selected["name"], f"{selected['rmse']:.4f} magnitude units"),
-        ("Holdout rows", f"{report['test_rows']:,}", "No rows dropped in the reported experiment."),
-        ("Selected model R²", f"{selected['r2']:.3f}", "R² is measured on the 2025 holdout."),
-        ("RMSE improvement vs baseline", f"{improvement:.1f}%" if improvement is not None else "Not reported", "Computed from the report's recorded baseline and selected RMSE."),
-    ]
-    columns = st.columns(4)
-    for column, (label, value, help_text) in zip(columns, values):
-        column.metric(label, value, help=help_text)
+    metric_row(
+        [
+            ("Lowest Holdout RMSE", selected["name"], f"{selected['rmse']:.4f} magnitude units"),
+            ("Holdout Rows", f"{report['test_rows']:,}", "No rows dropped in the reported experiment."),
+            ("Selected Model R²", f"{selected['r2']:.3f}", "R² is measured on the 2025 holdout."),
+            (
+                "RMSE vs Baseline",
+                f"-{improvement:.1f}%" if improvement is not None else "Not reported",
+                "Reduction computed from the recorded baseline and selected RMSE.",
+            ),
+        ]
+    )
 
-    st.subheader("Reported model comparison")
+    st.write("")
+    section_heading(
+        "Reported Model Comparison",
+        "MAE and RMSE are in magnitude units; MSE is in squared-magnitude units. Lower errors and higher R² are preferred.",
+    )
     st.dataframe(
         results.style.format(
             {"MAE": "{:.4f}", "MSE": "{:.4f}", "RMSE": "{:.4f}", "R²": "{:.4f}"}
         ),
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
     )
-    st.caption("MAE, RMSE are in magnitude units; MSE is in squared-magnitude units. Lower errors and higher R² are preferred.")
 
-    chart_left, chart_right = st.columns(2)
+    st.write("")
+    chart_left, chart_right = st.columns(2, gap="large")
     with chart_left:
-        errors = results.melt(
-            id_vars="Model", value_vars=["MAE", "RMSE"], var_name="Metric", value_name="Error"
-        )
-        st.plotly_chart(
-            px.bar(
-                errors,
-                x="Model",
-                y="Error",
-                color="Metric",
-                barmode="group",
-                title="Reported holdout error (lower is better)",
-            ),
-            use_container_width=True,
-        )
+        with st.container(border=True):
+            errors = results.melt(
+                id_vars="Model",
+                value_vars=["MAE", "RMSE"],
+                var_name="Metric",
+                value_name="Error",
+            )
+            err_fig = style_plotly_figure(
+                px.bar(
+                    errors,
+                    x="Model",
+                    y="Error",
+                    color="Metric",
+                    barmode="group",
+                    title="Reported holdout error (lower is better)",
+                ),
+                height=390,
+            )
+            st.plotly_chart(err_fig, width="stretch")
+
     with chart_right:
-        st.plotly_chart(
-            px.bar(
-                results,
-                x="Model",
-                y="R²",
-                color="R²",
-                color_continuous_scale="Teal",
-                title="Reported holdout R²",
-            ),
-            use_container_width=True,
-        )
+        with st.container(border=True):
+            r2_fig = style_plotly_figure(
+                px.bar(
+                    results,
+                    x="Model",
+                    y="R²",
+                    color="R²",
+                    color_continuous_scale=["#cbd5e1", "#2563eb", "#0f213a"],
+                    title="Reported holdout R²",
+                ),
+                height=390,
+            )
+            st.plotly_chart(r2_fig, width="stretch")
 
-    st.subheader("Existing holdout diagnostics")
-    actual, residual = st.columns(2)
+    st.write("")
+    section_heading("Existing Holdout Diagnostics")
+    actual, residual = st.columns(2, gap="large")
     with actual:
-        st.markdown("**Actual versus predicted**")
-        render_svg(
-            str(PROJECT_ROOT / "reports" / "figures" / "regression_actual_vs_predicted.svg"),
-            height=440,
-        )
-        st.caption("Existing report figure for the model selected by lowest holdout RMSE.")
+        with st.container(border=True):
+            st.markdown('<p class="ea-card-title">Actual vs Predicted</p>', unsafe_allow_html=True)
+            render_svg(
+                str(PROJECT_ROOT / "reports" / "figures" / "regression_actual_vs_predicted.svg"),
+                caption="Existing report figure for the model selected by lowest holdout RMSE.",
+            )
     with residual:
-        st.markdown("**Residual diagnostics**")
-        render_svg(
-            str(PROJECT_ROOT / "reports" / "figures" / "regression_residual_diagnostics.svg"),
-            height=440,
-        )
-        st.caption("Existing report residual analysis uses the multiple linear regression model.")
+        with st.container(border=True):
+            st.markdown('<p class="ea-card-title">Residual Diagnostics</p>', unsafe_allow_html=True)
+            render_svg(
+                str(PROJECT_ROOT / "reports" / "figures" / "regression_residual_diagnostics.svg"),
+                caption="Existing report residual analysis uses the multiple linear regression model.",
+            )
 
-    st.subheader("Algorithms, equations, and features")
+    st.write("")
+    section_heading("Algorithms, Equations, and Features")
     for model in models:
         name = model["name"]
         note = MODEL_NOTES.get(name)
@@ -173,16 +197,19 @@ def render() -> None:
                 "they are not earthquake occurrence forecasts or warnings."
             )
 
-    st.subheader("Experiment scope and limitations")
-    st.write(
-        "The training period is UTC 2024 and the held-out period is UTC 2025. "
-        "The multi-feature inputs are depth, latitude, longitude, `nst`, `gap`, "
-        "`rms`, `RegionGroup`, event `type`, and network `net`. Magnitude-derived "
-        "fields and `magType` were excluded. The report notes that several "
-        "catalog-quality descriptors are post-detection measurements, the "
-        "dataset is limited to two years and magnitude ≥4.5, and model "
-        "associations are not causal."
-    )
+    st.write("")
+    with st.container(border=True):
+        st.markdown('<p class="ea-card-title">Experiment Scope & Limitations</p>', unsafe_allow_html=True)
+        st.write(
+            "The training period is UTC 2024 and the held-out period is UTC 2025. "
+            "The multi-feature inputs are depth, latitude, longitude, `nst`, `gap`, "
+            "`rms`, `RegionGroup`, event `type`, and network `net`. Magnitude-derived "
+            "fields and `magType` were excluded. The report notes that several "
+            "catalog-quality descriptors are post-detection measurements, the "
+            "dataset is limited to two years and magnitude ≥4.5, and model "
+            "associations are not causal."
+        )
+
     with st.expander("Reported regression diagnostics"):
         diagnostics = report.get("diagnostics")
         if diagnostics:
