@@ -1,0 +1,30 @@
+{
+  "model_path": "models\\decision_tree\\magnitude_band_decision_tree.joblib",
+  "target": "MagnitudeBand",
+  "features": [
+    "depth",
+    "latitude",
+    "longitude",
+    "Month",
+    "Hour",
+    "type",
+    "net",
+    "RegionGroup",
+    "DayNightBand"
+  ],
+  "classes": [
+    "Light (4.5-<5.0)",
+    "Moderate (5.0-<6.0)",
+    "Strong (6.0-<7.0)",
+    "Major (7.0-<8.0)",
+    "Great (>=8.0)"
+  ],
+  "random_state": 42,
+  "best_params": {
+    "class_weight": null,
+    "criterion": "entropy",
+    "max_depth": null,
+    "min_samples_leaf": 5
+  },
+  "scikit_learn_version": "1.9.1"
+}

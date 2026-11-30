@@ -1,0 +1,44 @@
+=== Earthquake Analytics Docker Batch Loader ===
+Timestamp (UTC): 20261129T113649Z
+Target host: postgres-dw:5432 database=earthquake_analytics_test user=postgres
+[1/7] Waiting for PostgreSQL health...
+Connected to database 'earthquake_analytics_test'.
+[2/7] Creating schemas, audit, staging, dimensions, facts, constraints, and indexes...
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+DO
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+[3/7] Source file: data/processed/usgs_earthquakes_cleaned.csv
+      SHA-256: a8600120f0e03672f85b7f88a94a74cf5a4a17a227acdea3433f19fade4a64c1
+      Data rows (excluding header): 14957
+ERROR:  syntax error at or near ":"
+LINE 3:         WHERE source_sha256 = :'sha'
+                                      ^
+[ERROR] Batch loader failed with exit code 1.

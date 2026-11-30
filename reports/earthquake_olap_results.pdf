@@ -1,0 +1,246 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 4701 >>
+stream
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 46.0 800.0 Tm (EARTHQUAKE AND SEISMIC EVENT ANALYTICS) Tj ET
+0.840 0.870 0.900 RG 0.70 w 46.0 790.0 m 549.0 790.0 l S
+0.840 0.870 0.900 RG 0.70 w 46.0 42.0 m 549.0 42.0 l S
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 46.0 27.0 Tm (USGS ComCat snapshot | 2024-2025 | Minimum magnitude 4.5) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 509.0 27.0 Tm (Page 1 of 3) Tj ET
+BT 0.090 0.180 0.310 rg /F2 23.0 Tf 1 0 0 1 46.0 758.0 Tm (Seismic Event Analytics) Tj ET
+BT 0.350 0.400 0.470 rg /F1 9.0 Tf 1 0 0 1 46.0 738.0 Tm (Professor presentation summary | Executed PostgreSQL OLAP results) Tj ET
+BT 0.090 0.180 0.310 rg /F2 11.0 Tf 1 0 0 1 46.0 704.0 Tm (2024-2025 global USGS ComCat event snapshot) Tj ET
+BT 0.350 0.400 0.470 rg /F1 9.0 Tf 1 0 0 1 46.0 685.0 Tm (UTC origin dates; global catalog query; minimum magnitude 4.5.) Tj ET
+0.920 0.950 0.980 rg 46.0 601.0 116.8 62.0 re f
+BT 0.090 0.180 0.310 rg /F2 20.0 Tf 1 0 0 1 58.0 639.0 Tm (14,957) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.5 Tf 1 0 0 1 58.0 618.0 Tm (Event fact rows) Tj ET
+0.920 0.950 0.980 rg 174.8 601.0 116.8 62.0 re f
+BT 0.090 0.180 0.310 rg /F2 20.0 Tf 1 0 0 1 186.8 639.0 Tm (14,957) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.5 Tf 1 0 0 1 186.8 618.0 Tm (Unique event IDs) Tj ET
+0.920 0.950 0.980 rg 303.5 601.0 116.8 62.0 re f
+BT 0.090 0.180 0.310 rg /F2 20.0 Tf 1 0 0 1 315.5 639.0 Tm (1,709) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.5 Tf 1 0 0 1 315.5 618.0 Tm (Region-date groups) Tj ET
+0.920 0.950 0.980 rg 432.2 601.0 116.8 62.0 re f
+BT 0.090 0.180 0.310 rg /F2 20.0 Tf 1 0 0 1 444.2 639.0 Tm (0) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.5 Tf 1 0 0 1 444.2 618.0 Tm (Daily mismatches) Tj ET
+BT 0.160 0.430 0.700 rg /F2 12.0 Tf 1 0 0 1 46.0 578.0 Tm (Annual overview) Tj ET
+0.090 0.180 0.310 rg 46.0 534.0 502.0 24.0 re f
+BT 1.000 1.000 1.000 rg /F2 8.0 Tf 1 0 0 1 51.0 541.0 Tm (UTC year) Tj ET
+BT 1.000 1.000 1.000 rg /F2 8.0 Tf 1 0 0 1 119.0 541.0 Tm (Events) Tj ET
+BT 1.000 1.000 1.000 rg /F2 8.0 Tf 1 0 0 1 201.0 541.0 Tm (Avg magnitude) Tj ET
+BT 1.000 1.000 1.000 rg /F2 8.0 Tf 1 0 0 1 299.0 541.0 Tm (Max magnitude) Tj ET
+BT 1.000 1.000 1.000 rg /F2 8.0 Tf 1 0 0 1 396.0 541.0 Tm (Strong*) Tj ET
+BT 1.000 1.000 1.000 rg /F2 8.0 Tf 1 0 0 1 478.0 541.0 Tm (Significant*) Tj ET
+0.920 0.950 0.980 rg 46.0 510.0 502.0 24.0 re f
+BT 0.090 0.180 0.310 rg /F1 8.0 Tf 1 0 0 1 51.0 517.0 Tm (2024) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.0 Tf 1 0 0 1 119.0 517.0 Tm (6,397) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.0 Tf 1 0 0 1 201.0 517.0 Tm (4.7931) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.0 Tf 1 0 0 1 299.0 517.0 Tm (7.5) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.0 Tf 1 0 0 1 396.0 517.0 Tm (99) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.0 Tf 1 0 0 1 478.0 517.0 Tm (10) Tj ET
+0.840 0.870 0.900 RG 0.40 w 46.0 510.0 m 548.0 510.0 l S
+BT 0.090 0.180 0.310 rg /F1 8.0 Tf 1 0 0 1 51.0 493.0 Tm (2025) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.0 Tf 1 0 0 1 119.0 493.0 Tm (8,560) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.0 Tf 1 0 0 1 201.0 493.0 Tm (4.8101) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.0 Tf 1 0 0 1 299.0 493.0 Tm (8.8) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.0 Tf 1 0 0 1 396.0 493.0 Tm (145) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.0 Tf 1 0 0 1 478.0 493.0 Tm (16) Tj ET
+0.840 0.870 0.900 RG 0.40 w 46.0 486.0 m 548.0 486.0 l S
+BT 0.160 0.430 0.700 rg /F2 12.0 Tf 1 0 0 1 46.0 463.0 Tm (Annual event counts) Tj ET
+0.350 0.400 0.470 RG 0.70 w 68.0 333.0 m 68.0 425.0 l S
+0.350 0.400 0.470 RG 0.70 w 68.0 333.0 m 523.0 333.0 l S
+0.160 0.430 0.700 rg 160.0 333.0 92.0 68.8 re f
+BT 0.090 0.180 0.310 rg /F2 10.0 Tf 1 0 0 1 173.0 408.8 Tm (6,397) Tj ET
+BT 0.350 0.400 0.470 rg /F1 9.0 Tf 1 0 0 1 188.0 316.0 Tm (2024) Tj ET
+0.080 0.550 0.550 rg 348.0 333.0 92.0 92.0 re f
+BT 0.090 0.180 0.310 rg /F2 10.0 Tf 1 0 0 1 361.0 432.0 Tm (8,560) Tj ET
+BT 0.350 0.400 0.470 rg /F1 9.0 Tf 1 0 0 1 376.0 316.0 Tm (2025) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 60.0 433.0 Tm (Events) Tj ET
+BT 0.160 0.430 0.700 rg /F2 12.0 Tf 1 0 0 1 46.0 293.0 Tm (What stands out in this snapshot) Tj ET
+BT 0.090 0.180 0.310 rg /F1 9.0 Tf 1 0 0 1 46.0 271.0 Tm (2025 recorded 2,163 more events than 2024 \(33.8% relative to 2024\). Average magnitudes) Tj ET
+BT 0.090 0.180 0.310 rg /F1 9.0 Tf 1 0 0 1 46.0 257.0 Tm (were 4.7931 in 2024 and 4.8101 in 2025.) Tj ET
+BT 0.090 0.180 0.310 rg /F1 9.0 Tf 1 0 0 1 46.0 230.0 Tm (Highest-count month: 2025-07 \(1,322\). Lowest-count month: 2024-08 \(450\).) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.5 Tf 1 0 0 1 46.0 189.0 Tm (*Strong means magnitude >= 6; significant means magnitude >= 7. These are project-) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.5 Tf 1 0 0 1 46.0 176.0 Tm (defined thresholds, not USGS classifications.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5140 >>
+stream
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 46.0 800.0 Tm (EARTHQUAKE AND SEISMIC EVENT ANALYTICS) Tj ET
+0.840 0.870 0.900 RG 0.70 w 46.0 790.0 m 549.0 790.0 l S
+0.840 0.870 0.900 RG 0.70 w 46.0 42.0 m 549.0 42.0 l S
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 46.0 27.0 Tm (USGS ComCat snapshot | 2024-2025 | Minimum magnitude 4.5) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 509.0 27.0 Tm (Page 2 of 3) Tj ET
+BT 0.090 0.180 0.310 rg /F2 23.0 Tf 1 0 0 1 46.0 758.0 Tm (Regional and Event Composition) Tj ET
+BT 0.350 0.400 0.470 rg /F1 9.0 Tf 1 0 0 1 46.0 738.0 Tm (Counts are grouped by project-defined region and UTC event-origin date.) Tj ET
+BT 0.160 0.430 0.700 rg /F2 12.0 Tf 1 0 0 1 46.0 704.0 Tm (Events by region and year) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 46.0 576.0 Tm (Eastern Hemisphere) Tj ET
+0.160 0.430 0.700 rg 224.0 568.0 182.0 12.0 re f
+BT 0.350 0.400 0.470 rg /F1 7.5 Tf 1 0 0 1 411.0 570.0 Tm (3,933) Tj ET
+0.080 0.550 0.550 rg 224.0 546.0 280.0 12.0 re f
+BT 0.350 0.400 0.470 rg /F1 7.5 Tf 1 0 0 1 509.0 548.0 Tm (6,052) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 46.0 512.0 Tm (Western Hemisphere) Tj ET
+0.160 0.430 0.700 rg 224.0 504.0 108.6 12.0 re f
+BT 0.350 0.400 0.470 rg /F1 7.5 Tf 1 0 0 1 337.6 506.0 Tm (2,347) Tj ET
+0.080 0.550 0.550 rg 224.0 482.0 105.8 12.0 re f
+BT 0.350 0.400 0.470 rg /F1 7.5 Tf 1 0 0 1 334.8 484.0 Tm (2,286) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 46.0 448.0 Tm (Arctic) Tj ET
+0.160 0.430 0.700 rg 224.0 440.0 2.3 12.0 re f
+BT 0.350 0.400 0.470 rg /F1 7.5 Tf 1 0 0 1 231.3 442.0 Tm (49) Tj ET
+0.080 0.550 0.550 rg 224.0 418.0 4.7 12.0 re f
+BT 0.350 0.400 0.470 rg /F1 7.5 Tf 1 0 0 1 233.7 420.0 Tm (102) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 46.0 384.0 Tm (Antarctic/Southern Ocean) Tj ET
+0.160 0.430 0.700 rg 224.0 376.0 3.1 12.0 re f
+BT 0.350 0.400 0.470 rg /F1 7.5 Tf 1 0 0 1 232.1 378.0 Tm (68) Tj ET
+0.080 0.550 0.550 rg 224.0 354.0 5.6 12.0 re f
+BT 0.350 0.400 0.470 rg /F1 7.5 Tf 1 0 0 1 234.6 356.0 Tm (120) Tj ET
+0.160 0.430 0.700 rg 390.0 306.0 9.0 9.0 re f
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 404.0 307.0 Tm (2024) Tj ET
+0.080 0.550 0.550 rg 448.0 306.0 9.0 9.0 re f
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 462.0 307.0 Tm (2025) Tj ET
+0.090 0.180 0.310 rg 46.0 281.0 517.0 23.0 re f
+BT 1.000 1.000 1.000 rg /F2 7.6 Tf 1 0 0 1 51.0 288.0 Tm (Project region) Tj ET
+BT 1.000 1.000 1.000 rg /F2 7.6 Tf 1 0 0 1 191.0 288.0 Tm (2024 events) Tj ET
+BT 1.000 1.000 1.000 rg /F2 7.6 Tf 1 0 0 1 296.0 288.0 Tm (2025 events) Tj ET
+BT 1.000 1.000 1.000 rg /F2 7.6 Tf 1 0 0 1 401.0 288.0 Tm (Change) Tj ET
+BT 1.000 1.000 1.000 rg /F2 7.6 Tf 1 0 0 1 476.0 288.0 Tm (2025 share*) Tj ET
+0.920 0.950 0.980 rg 46.0 258.0 517.0 23.0 re f
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 51.0 265.0 Tm (Eastern Hemisphere) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 191.0 265.0 Tm (3,933) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 296.0 265.0 Tm (6,052) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 401.0 265.0 Tm (+2,119) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 476.0 265.0 Tm (70.7%) Tj ET
+0.840 0.870 0.900 RG 0.40 w 46.0 258.0 m 563.0 258.0 l S
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 51.0 242.0 Tm (Western Hemisphere) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 191.0 242.0 Tm (2,347) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 296.0 242.0 Tm (2,286) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 401.0 242.0 Tm (-61) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 476.0 242.0 Tm (26.7%) Tj ET
+0.840 0.870 0.900 RG 0.40 w 46.0 235.0 m 563.0 235.0 l S
+0.920 0.950 0.980 rg 46.0 212.0 517.0 23.0 re f
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 51.0 219.0 Tm (Arctic) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 191.0 219.0 Tm (49) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 296.0 219.0 Tm (102) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 401.0 219.0 Tm (+53) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 476.0 219.0 Tm (1.2%) Tj ET
+0.840 0.870 0.900 RG 0.40 w 46.0 212.0 m 563.0 212.0 l S
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 51.0 196.0 Tm (Antarctic/Southern Ocean) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 191.0 196.0 Tm (68) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 296.0 196.0 Tm (120) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 401.0 196.0 Tm (+52) Tj ET
+BT 0.090 0.180 0.310 rg /F1 7.6 Tf 1 0 0 1 476.0 196.0 Tm (1.4%) Tj ET
+0.840 0.870 0.900 RG 0.40 w 46.0 189.0 m 563.0 189.0 l S
+BT 0.350 0.400 0.470 rg /F1 7.5 Tf 1 0 0 1 46.0 184.0 Tm (*Share of all 2025 events; row percentages may not sum exactly due to rounding.) Tj ET
+BT 0.160 0.430 0.700 rg /F2 12.0 Tf 1 0 0 1 46.0 159.0 Tm (Event types and notable daily group) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 46.0 140.0 Tm (Event types: earthquake: 6,397 | earthquake: 8,558 | landslide: 2.) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 46.0 116.0 Tm (Largest single region-date group: Eastern Hemisphere on 2025-07-30 \(416 events\).) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 46.0 76.0 Tm (Region names are coarse Phase 2 groupings, not official tectonic zones.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 5409 >>
+stream
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 46.0 800.0 Tm (EARTHQUAKE AND SEISMIC EVENT ANALYTICS) Tj ET
+0.840 0.870 0.900 RG 0.70 w 46.0 790.0 m 549.0 790.0 l S
+0.840 0.870 0.900 RG 0.70 w 46.0 42.0 m 549.0 42.0 l S
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 46.0 27.0 Tm (USGS ComCat snapshot | 2024-2025 | Minimum magnitude 4.5) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 509.0 27.0 Tm (Page 3 of 3) Tj ET
+BT 0.090 0.180 0.310 rg /F2 23.0 Tf 1 0 0 1 46.0 758.0 Tm (Validation, Scope, and Limitations) Tj ET
+BT 0.350 0.400 0.470 rg /F1 9.0 Tf 1 0 0 1 46.0 738.0 Tm (Reconciliation facts are based on executed SQL and locally checked exports.) Tj ET
+BT 0.160 0.430 0.700 rg /F2 12.0 Tf 1 0 0 1 46.0 704.0 Tm (Warehouse validation) Tj ET
+0.090 0.180 0.310 rg 46.0 656.0 498.0 25.0 re f
+BT 1.000 1.000 1.000 rg /F2 8.5 Tf 1 0 0 1 51.0 663.0 Tm (Check) Tj ET
+BT 1.000 1.000 1.000 rg /F2 8.5 Tf 1 0 0 1 296.0 663.0 Tm (Observed result) Tj ET
+BT 1.000 1.000 1.000 rg /F2 8.5 Tf 1 0 0 1 454.0 663.0 Tm (Status) Tj ET
+0.920 0.950 0.980 rg 46.0 631.0 498.0 25.0 re f
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 51.0 638.0 Tm (Event fact rows) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 296.0 638.0 Tm (14,957) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 454.0 638.0 Tm (PASS) Tj ET
+0.840 0.870 0.900 RG 0.40 w 46.0 631.0 m 544.0 631.0 l S
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 51.0 613.0 Tm (Distinct event IDs) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 296.0 613.0 Tm (14,957) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 454.0 613.0 Tm (PASS) Tj ET
+0.840 0.870 0.900 RG 0.40 w 46.0 606.0 m 544.0 606.0 l S
+0.920 0.950 0.980 rg 46.0 581.0 498.0 25.0 re f
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 51.0 588.0 Tm (Daily Region x UTC Date rows) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 296.0 588.0 Tm (1,709) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 454.0 588.0 Tm (PASS) Tj ET
+0.840 0.870 0.900 RG 0.40 w 46.0 581.0 m 544.0 581.0 l S
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 51.0 563.0 Tm (Daily event_count sum) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 296.0 563.0 Tm (14,957) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 454.0 563.0 Tm (PASS) Tj ET
+0.840 0.870 0.900 RG 0.40 w 46.0 556.0 m 544.0 556.0 l S
+0.920 0.950 0.980 rg 46.0 531.0 498.0 25.0 re f
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 51.0 538.0 Tm (Daily group measure mismatches) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 296.0 538.0 Tm (0) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 454.0 538.0 Tm (PASS) Tj ET
+0.840 0.870 0.900 RG 0.40 w 46.0 531.0 m 544.0 531.0 l S
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 51.0 513.0 Tm (Unresolved required dimension keys) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 296.0 513.0 Tm (0) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 454.0 513.0 Tm (PASS) Tj ET
+0.840 0.870 0.900 RG 0.40 w 46.0 506.0 m 544.0 506.0 l S
+0.920 0.950 0.980 rg 46.0 481.0 498.0 25.0 re f
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 51.0 488.0 Tm (Year counts \(2024 / 2025\)) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 296.0 488.0 Tm (6,397 / 8,560) Tj ET
+BT 0.090 0.180 0.310 rg /F1 8.5 Tf 1 0 0 1 454.0 488.0 Tm (PASS) Tj ET
+0.840 0.870 0.900 RG 0.40 w 46.0 481.0 m 544.0 481.0 l S
+BT 0.160 0.430 0.700 rg /F2 12.0 Tf 1 0 0 1 46.0 451.0 Tm (Data scope and interpretation) Tj ET
+BT 0.090 0.180 0.310 rg /F1 9.0 Tf 1 0 0 1 46.0 429.0 Tm (Source: USGS FDSN Event Web Service \(ComCat\), global query. Origin dates are UTC from) Tj ET
+BT 0.090 0.180 0.310 rg /F1 9.0 Tf 1 0 0 1 46.0 416.0 Tm (2024-01-01 through 2025-12-31; the extraction minimum magnitude is 4.5.) Tj ET
+BT 0.090 0.180 0.310 rg /F1 9.0 Tf 1 0 0 1 46.0 390.0 Tm (The annual, monthly, regional, magnitude/depth, event-type, and daily findings describe) Tj ET
+BT 0.090 0.180 0.310 rg /F1 9.0 Tf 1 0 0 1 46.0 377.0 Tm (this filtered catalog snapshot. They do not explain causes, estimate all earthquakes, or) Tj ET
+BT 0.090 0.180 0.310 rg /F1 9.0 Tf 1 0 0 1 46.0 364.0 Tm (predict future activity.) Tj ET
+BT 0.090 0.180 0.310 rg /F1 9.0 Tf 1 0 0 1 46.0 338.0 Tm (Magnitude and depth bands and the strong \(>=6\), significant \(>=7\), and shallow \(<70 km\)) Tj ET
+BT 0.090 0.180 0.310 rg /F1 9.0 Tf 1 0 0 1 46.0 325.0 Tm (flags are project-defined analysis categories. USGS may revise catalog events after) Tj ET
+BT 0.090 0.180 0.310 rg /F1 9.0 Tf 1 0 0 1 46.0 312.0 Tm (extraction.) Tj ET
+BT 0.090 0.180 0.310 rg /F1 9.0 Tf 1 0 0 1 46.0 286.0 Tm (Export check: all 10 CSV exports passed local header and row-count checks; annual,) Tj ET
+BT 0.090 0.180 0.310 rg /F1 9.0 Tf 1 0 0 1 46.0 273.0 Tm (daily, and dice summary event totals each reconcile to 14,957.) Tj ET
+BT 0.160 0.430 0.700 rg /F2 12.0 Tf 1 0 0 1 46.0 245.0 Tm (Reproducibility) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.5 Tf 1 0 0 1 46.0 225.0 Tm (Read-only SQL validation: sql/41_validate_olap.sql. OLAP query set:) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.5 Tf 1 0 0 1 46.0 213.0 Tm (sql/40_olap_analytics.sql. Existing export files: reports/olap_exports/. Detailed) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.5 Tf 1 0 0 1 46.0 201.0 Tm (interpretation: reports/olap_findings.md.) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 46.0 177.0 Tm (This PDF summarizes verified SQL/export results. It is not a Power BI dashboard and) Tj ET
+BT 0.350 0.400 0.470 rg /F1 8.0 Tf 1 0 0 1 46.0 166.0 Tm (contains no fabricated screenshots.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000134 00000 n 
+0000000204 00000 n 
+0000000279 00000 n 
+0000005032 00000 n 
+0000005168 00000 n 
+0000010360 00000 n 
+0000010496 00000 n 
+0000015957 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+16094
+%%EOF

@@ -1,0 +1,85 @@
+=== Earthquake Analytics Docker Batch Loader ===
+Timestamp (UTC): 20261129T114500Z
+Target host: postgres-dw:5432 database=earthquake_analytics_test user=postgres
+[1/7] Waiting for PostgreSQL health...
+Connected to database 'earthquake_analytics_test'.
+[2/7] Creating schemas, audit, staging, dimensions, facts, constraints, and indexes...
+psql:sql/00_create_schemas.sql:2: NOTICE:  schema "earthquake_dw" already exists, skipping
+CREATE SCHEMA
+psql:sql/00_create_schemas.sql:3: NOTICE:  schema "earthquake_stage" already exists, skipping
+CREATE SCHEMA
+psql:sql/01_create_audit_tables.sql:29: NOTICE:  relation "etl_batch_audit" already exists, skipping
+CREATE TABLE
+psql:sql/01_create_audit_tables.sql:52: NOTICE:  relation "event_change_history" already exists, skipping
+CREATE TABLE
+psql:sql/01_create_audit_tables.sql:55: NOTICE:  relation "event_change_history_event_time_idx" already exists, skipping
+CREATE INDEX
+psql:sql/01_create_audit_tables.sql:58: NOTICE:  relation "event_change_history_batch_idx" already exists, skipping
+CREATE INDEX
+psql:sql/02_create_staging_tables.sql:46: NOTICE:  relation "stg_usgs_event" already exists, skipping
+CREATE TABLE
+psql:sql/02_create_staging_tables.sql:49: NOTICE:  relation "stg_usgs_event_batch_idx" already exists, skipping
+CREATE INDEX
+psql:sql/03_create_dimensions.sql:15: NOTICE:  relation "dim_date" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:26: NOTICE:  relation "dim_time" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:37: NOTICE:  relation "dim_region" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:49: NOTICE:  relation "dim_location" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:61: NOTICE:  relation "dim_magnitude_band" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:76: NOTICE:  relation "dim_depth_band" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:81: NOTICE:  relation "dim_magnitude_type" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:88: NOTICE:  relation "dim_event_type" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:94: NOTICE:  relation "dim_catalog_source" already exists, skipping
+CREATE TABLE
+psql:sql/04_create_fact_tables.sql:62: NOTICE:  relation "fact_seismic_event" already exists, skipping
+CREATE TABLE
+psql:sql/04_create_fact_tables.sql:98: NOTICE:  relation "fact_region_daily_seismicity" already exists, skipping
+CREATE TABLE
+DO
+psql:sql/05_add_constraints_and_indexes.sql:155: NOTICE:  relation "fact_seismic_event_event_time_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:157: NOTICE:  relation "fact_seismic_event_date_region_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:159: NOTICE:  relation "fact_seismic_event_magnitude_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:161: NOTICE:  relation "fact_seismic_event_region_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:163: NOTICE:  relation "fact_seismic_event_magnitude_band_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:165: NOTICE:  relation "fact_seismic_event_depth_band_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:167: NOTICE:  relation "fact_seismic_event_event_type_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:169: NOTICE:  relation "fact_seismic_event_magnitude_type_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:171: NOTICE:  relation "fact_seismic_event_source_batch_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:173: NOTICE:  relation "fact_region_daily_date_region_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:175: NOTICE:  relation "dim_location_coordinates_idx" already exists, skipping
+CREATE INDEX
+[3/7] Source file: data/processed/usgs_earthquakes_cleaned.csv
+      SHA-256: a8600120f0e03672f85b7f88a94a74cf5a4a17a227acdea3433f19fade4a64c1
+      Data rows (excluding header): 14957
+[4/7] Preparing clean batch audit entry and staging load...
+UPDATE 0
+Created etl_batch_audit batch_id=1
+INSERT 0 1.
+Staging cleaned CSV into earthquake_stage.stg_usgs_event...
+COPY 14957
+ERROR:  syntax error at or near "INSERT"
+LINE 3: INSERT 0 1
+        ^
+[ERROR] Batch loader failed with exit code 3.
+[ERROR] Marking batch_id=1
+INSERT 0 1 as failed if still loading...
+ERROR:  syntax error at or near "INSERT"
+LINE 6: INSERT 0 1
+        ^

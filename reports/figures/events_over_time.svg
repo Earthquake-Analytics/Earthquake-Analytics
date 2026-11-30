@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img">
+<style>text{font-family:Arial,sans-serif;fill:#263238}.title{font-size:27px;font-weight:bold}.subtitle{font-size:15px;fill:#52616b}.axis{stroke:#607d8b;stroke-width:1}.grid{stroke:#dbe3e7;stroke-width:1}.label{font-size:13px}.small{font-size:11px;fill:#52616b}</style>
+<rect width="1200" height="720" fill="#ffffff"/>
+<text class="title" x="70" y="42">Earthquake events over time</text>
+<text class="subtitle" x="70" y="68">Monthly event counts using the UTC origin time.</text>
+<line class="grid" x1="90" y1="610.0" x2="1140" y2="610.0"/>
+<text class="small" text-anchor="end" x="80" y="614.0">0</text>
+<line class="grid" x1="90" y1="510.0" x2="1140" y2="510.0"/>
+<text class="small" text-anchor="end" x="80" y="514.0">264</text>
+<line class="grid" x1="90" y1="410.0" x2="1140" y2="410.0"/>
+<text class="small" text-anchor="end" x="80" y="414.0">529</text>
+<line class="grid" x1="90" y1="310.0" x2="1140" y2="310.0"/>
+<text class="small" text-anchor="end" x="80" y="314.0">793</text>
+<line class="grid" x1="90" y1="210.0" x2="1140" y2="210.0"/>
+<text class="small" text-anchor="end" x="80" y="214.0">1058</text>
+<line class="grid" x1="90" y1="110.0" x2="1140" y2="110.0"/>
+<text class="small" text-anchor="end" x="80" y="114.0">1322</text>
+<text class="small" text-anchor="middle" x="90.0" y="634">2024-01</text>
+<text class="small" text-anchor="middle" x="181.3" y="634">2024-03</text>
+<text class="small" text-anchor="middle" x="272.6" y="634">2024-05</text>
+<text class="small" text-anchor="middle" x="363.9" y="634">2024-07</text>
+<text class="small" text-anchor="middle" x="455.2" y="634">2024-09</text>
+<text class="small" text-anchor="middle" x="546.5" y="634">2024-11</text>
+<text class="small" text-anchor="middle" x="637.8" y="634">2025-01</text>
+<text class="small" text-anchor="middle" x="729.1" y="634">2025-03</text>
+<text class="small" text-anchor="middle" x="820.4" y="634">2025-05</text>
+<text class="small" text-anchor="middle" x="911.7" y="634">2025-07</text>
+<text class="small" text-anchor="middle" x="1003.0" y="634">2025-09</text>
+<text class="small" text-anchor="middle" x="1094.3" y="634">2025-11</text>
+<polyline points="90.0,374.4 135.7,417.9 181.3,417.5 227.0,343.4 272.6,403.5 318.3,418.2 363.9,430.7 409.6,439.8 455.2,428.1 500.9,412.6 546.5,425.8 592.2,388.7 637.8,362.3 683.5,394.0 729.1,406.1 774.8,383.1 820.4,385.0 866.1,400.8 911.7,110.0 957.4,237.8 1003.0,307.0 1048.7,324.1 1094.3,374.8 1140.0,397.4" fill="none" stroke="#1976a5" stroke-width="3"/>
+<line class="axis" x1="90" y1="610" x2="1140" y2="610"/>
+<line class="axis" x1="90" y1="110" x2="90" y2="610"/>
+<text class="label" text-anchor="middle" x="615.0" y="675">Month (UTC)</text>
+<text class="label" text-anchor="middle" transform="translate(25 360.0) rotate(-90)">Event count</text>
+<circle cx="90.0" cy="374.4" r="4" fill="#1976a5"/>
+<circle cx="135.7" cy="417.9" r="4" fill="#1976a5"/>
+<circle cx="181.3" cy="417.5" r="4" fill="#1976a5"/>
+<circle cx="227.0" cy="343.4" r="4" fill="#1976a5"/>
+<circle cx="272.6" cy="403.5" r="4" fill="#1976a5"/>
+<circle cx="318.3" cy="418.2" r="4" fill="#1976a5"/>
+<circle cx="363.9" cy="430.7" r="4" fill="#1976a5"/>
+<circle cx="409.6" cy="439.8" r="4" fill="#1976a5"/>
+<circle cx="455.2" cy="428.1" r="4" fill="#1976a5"/>
+<circle cx="500.9" cy="412.6" r="4" fill="#1976a5"/>
+<circle cx="546.5" cy="425.8" r="4" fill="#1976a5"/>
+<circle cx="592.2" cy="388.7" r="4" fill="#1976a5"/>
+<circle cx="637.8" cy="362.3" r="4" fill="#1976a5"/>
+<circle cx="683.5" cy="394.0" r="4" fill="#1976a5"/>
+<circle cx="729.1" cy="406.1" r="4" fill="#1976a5"/>
+<circle cx="774.8" cy="383.1" r="4" fill="#1976a5"/>
+<circle cx="820.4" cy="385.0" r="4" fill="#1976a5"/>
+<circle cx="866.1" cy="400.8" r="4" fill="#1976a5"/>
+<circle cx="911.7" cy="110.0" r="4" fill="#1976a5"/>
+<circle cx="957.4" cy="237.8" r="4" fill="#1976a5"/>
+<circle cx="1003.0" cy="307.0" r="4" fill="#1976a5"/>
+<circle cx="1048.7" cy="324.1" r="4" fill="#1976a5"/>
+<circle cx="1094.3" cy="374.8" r="4" fill="#1976a5"/>
+<circle cx="1140.0" cy="397.4" r="4" fill="#1976a5"/>
+</svg>

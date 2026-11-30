@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Proposed distributed processing architecture</title>
+  <desc id="desc">A proposed distributed batch lakehouse using partitioned catalog extracts, object storage, Spark, ClickHouse, and Grafana or Power BI.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f8fc"/><stop offset="1" stop-color="#edf0fa"/></linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#332c68"/><stop offset="1" stop-color="#6054a6"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#28224e" flood-opacity=".12"/></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#7569ad"/></marker>
+    <style>
+      text{font-family:Segoe UI,Arial,sans-serif;fill:#29264b}.title{font-size:34px;font-weight:700;fill:#fff}.subtitle{font-size:16px;fill:#e2def7}
+      .stage{font-size:13px;font-weight:700;letter-spacing:1.2px;fill:#6c6887}.cardtitle{font-size:19px;font-weight:700}.body{font-size:14px;fill:#514e6e}
+      .badge{font-size:11px;font-weight:700;letter-spacing:.7px}.foot{font-size:14px;fill:#514e6e}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="150" fill="url(#head)"/>
+  <text class="title" x="64" y="67">Distributed Batch Architecture</text>
+  <text class="subtitle" x="66" y="104">Future scale-out option | proposed design only — Spark, object storage, ClickHouse and Grafana are not implemented</text>
+  <text class="stage" x="54" y="218">DATA SOURCE</text><text class="stage" x="319" y="218">INGESTION</text>
+  <text class="stage" x="584" y="218">DISTRIBUTED PROCESSING</text><text class="stage" x="849" y="218">LAKE / SERVING</text>
+  <text class="stage" x="1114" y="218">ANALYTICS</text><text class="stage" x="1379" y="218">VISUALIZATION</text>
+  <g filter="url(#shadow)">
+    <rect x="54" y="250" width="220" height="360" rx="18" fill="#fff"/><rect x="319" y="250" width="220" height="360" rx="18" fill="#fff"/>
+    <rect x="584" y="250" width="220" height="360" rx="18" fill="#fff"/><rect x="849" y="250" width="220" height="360" rx="18" fill="#fff"/>
+    <rect x="1114" y="250" width="220" height="360" rx="18" fill="#fff"/><rect x="1379" y="250" width="220" height="360" rx="18" fill="#fff"/>
+  </g>
+  <g fill="#7569ad"><rect x="54" y="250" width="220" height="8" rx="4"/><rect x="319" y="250" width="220" height="8" rx="4"/><rect x="584" y="250" width="220" height="8" rx="4"/><rect x="849" y="250" width="220" height="8" rx="4"/><rect x="1114" y="250" width="220" height="8" rx="4"/><rect x="1379" y="250" width="220" height="8" rx="4"/></g>
+  <g fill="none" stroke="#7569ad" stroke-width="3" marker-end="url(#arrow)"><path d="M279 430H310"/><path d="M544 430H575"/><path d="M809 430H840"/><path d="M1074 430H1105"/><path d="M1339 430H1370"/></g>
+  <g>
+    <text class="badge" x="74" y="291" fill="#6257a0">HISTORICAL</text><text class="cardtitle" x="74" y="326">USGS catalog</text>
+    <text class="body" x="74" y="363"><tspan x="74">FDSN / ComCat extract</tspan><tspan x="74" dy="23">Date partitions</tspan><tspan x="74" dy="23">Incremental backfills</tspan><tspan x="74" dy="23">Current project CSV</tspan></text>
+    <text class="badge" x="339" y="291" fill="#a16b12">PROPOSED</text><text class="cardtitle" x="339" y="326">Partitioned ingest</text>
+    <text class="body" x="339" y="363"><tspan x="339">Scheduled extract jobs</tspan><tspan x="339" dy="23">Date / region partitions</tspan><tspan x="339" dy="23">Checksums + manifests</tspan><tspan x="339" dy="23">Retry / resume partitions</tspan></text>
+    <text class="badge" x="604" y="291" fill="#a16b12">PROPOSED</text><text class="cardtitle" x="604" y="326">Apache Spark</text>
+    <text class="body" x="604" y="363"><tspan x="604">Parallel ETL workers</tspan><tspan x="604" dy="23">Schema / quality checks</tspan><tspan x="604" dy="23">Deduplicate by event ID</tspan><tspan x="604" dy="23">Partitioned aggregates</tspan></text>
+    <text class="badge" x="869" y="291" fill="#a16b12">PROPOSED</text><text class="cardtitle" x="869" y="326">Lake + warehouse</text>
+    <text class="body" x="869" y="363"><tspan x="869">Object storage: Parquet</tspan><tspan x="869" dy="23">Immutable raw / curated</tspan><tspan x="869" dy="23">ClickHouse serving tables</tspan><tspan x="869" dy="23">PostgreSQL can remain</tspan></text>
+    <text class="badge" x="1134" y="291" fill="#a16b12">PROPOSED</text><text class="cardtitle" x="1134" y="326">Distributed OLAP</text>
+    <text class="body" x="1134" y="363"><tspan x="1134">SQL summaries at scale</tspan><tspan x="1134" dy="23">Aggregate / cube jobs</tspan><tspan x="1134" dy="23">Data-quality reconciliation</tspan><tspan x="1134" dy="23">Versioned model outputs</tspan></text>
+    <text class="badge" x="1399" y="291" fill="#a16b12">PROPOSED</text><text class="cardtitle" x="1399" y="326">BI &amp; dashboards</text>
+    <text class="body" x="1399" y="363"><tspan x="1399">Grafana / Power BI</tspan><tspan x="1399" dy="23">Pre-aggregated views</tspan><tspan x="1399" dy="23">Scheduled refresh</tspan><tspan x="1399" dy="23">Operational monitoring</tspan></text>
+  </g>
+  <rect x="54" y="672" width="1545" height="120" rx="16" fill="#e8e5f5"/>
+  <text x="82" y="714" font-size="17" font-weight="700">When this becomes worthwhile</text>
+  <text class="foot" x="82" y="746">Use only after measured growth or workload evidence shows a single-node warehouse is constrained.</text>
+  <text class="foot" x="82" y="774">Scale-out adds cluster, storage, orchestration, security, and data-reconciliation costs; no distributed benchmark exists for this project.</text>
+</svg>

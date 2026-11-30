@@ -1,0 +1,330 @@
+{
+  "analysis": "MagnitudeBand classification for recorded catalog events",
+  "dataset_path": "data\\processed\\usgs_earthquakes_cleaned.csv",
+  "rows": 14957,
+  "target": "MagnitudeBand",
+  "features": [
+    "depth",
+    "latitude",
+    "longitude",
+    "Month",
+    "Hour",
+    "type",
+    "net",
+    "RegionGroup",
+    "DayNightBand"
+  ],
+  "excluded_target_derived_or_unapproved_fields": [
+    "mag",
+    "MagnitudeBand as a predictor",
+    "IsStrongEvent",
+    "IsSignificantEvent",
+    "all other fields not listed in features"
+  ],
+  "class_distribution": {
+    "Light (4.5-<5.0)": 11320,
+    "Moderate (5.0-<6.0)": 3393,
+    "Strong (6.0-<7.0)": 218,
+    "Major (7.0-<8.0)": 25,
+    "Great (>=8.0)": 1
+  },
+  "class_distribution_percent": {
+    "Light (4.5-<5.0)": 75.68362639566757,
+    "Moderate (5.0-<6.0)": 22.68503042053888,
+    "Strong (6.0-<7.0)": 1.4575115330614428,
+    "Major (7.0-<8.0)": 0.16714581801163336,
+    "Great (>=8.0)": 0.006685832720465333
+  },
+  "imbalance": {
+    "largest_class_count": 11320,
+    "smallest_nonzero_class_count": 1,
+    "largest_to_smallest_class_ratio": 11320.0
+  },
+  "missing_feature_values": {
+    "type": 0,
+    "net": 0,
+    "RegionGroup": 0,
+    "DayNightBand": 0,
+    "depth": 0,
+    "latitude": 0,
+    "longitude": 0,
+    "Month": 0,
+    "Hour": 0
+  },
+  "singleton_classes": [
+    "Great (>=8.0)"
+  ],
+  "split": {
+    "method": "stratified random train/test split for classes with >=2 records; singleton classes assigned to training",
+    "test_fraction_for_stratifiable_rows": 0.2,
+    "random_state": 42,
+    "train_rows": 11965,
+    "test_rows": 2992,
+    "train_class_distribution": {
+      "Light (4.5-<5.0)": 9056,
+      "Moderate (5.0-<6.0)": 2714,
+      "Strong (6.0-<7.0)": 174,
+      "Major (7.0-<8.0)": 20,
+      "Great (>=8.0)": 1
+    },
+    "test_class_distribution": {
+      "Light (4.5-<5.0)": 2264,
+      "Moderate (5.0-<6.0)": 679,
+      "Strong (6.0-<7.0)": 44,
+      "Major (7.0-<8.0)": 5,
+      "Great (>=8.0)": 0
+    }
+  },
+  "tuning": {
+    "method": "GridSearchCV with stratified 5-fold CV on training rows excluding singleton classes",
+    "cv_folds": 5,
+    "scoring": "f1_macro",
+    "best_cv_macro_f1": 0.27577908879314067,
+    "best_params": {
+      "class_weight": null,
+      "criterion": "entropy",
+      "max_depth": null,
+      "min_samples_leaf": 5
+    },
+    "candidates": 48
+  },
+  "evaluation": {
+    "accuracy": 0.6657754010695187,
+    "macro_precision": 0.22593120836080086,
+    "macro_recall": 0.21795935567838232,
+    "macro_f1": 0.21933358147678655,
+    "weighted_precision": 0.6509124667326449,
+    "weighted_recall": 0.6657754010695187,
+    "weighted_f1": 0.6579429878665586,
+    "confusion_matrix_labels": [
+      "Light (4.5-<5.0)",
+      "Moderate (5.0-<6.0)",
+      "Strong (6.0-<7.0)",
+      "Major (7.0-<8.0)",
+      "Great (>=8.0)"
+    ],
+    "confusion_matrix": [
+      [
+        1809,
+        446,
+        9,
+        0,
+        0
+      ],
+      [
+        493,
+        182,
+        4,
+        0,
+        0
+      ],
+      [
+        32,
+        11,
+        1,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "classification_report": {
+      "Light (4.5-<5.0)": {
+        "precision": 0.7734074390765284,
+        "recall": 0.7990282685512368,
+        "f1-score": 0.7860091244840322,
+        "support": 2264.0
+      },
+      "Moderate (5.0-<6.0)": {
+        "precision": 0.28482003129890454,
+        "recall": 0.26804123711340205,
+        "f1-score": 0.27617602427921095,
+        "support": 679.0
+      },
+      "Strong (6.0-<7.0)": {
+        "precision": 0.07142857142857142,
+        "recall": 0.022727272727272728,
+        "f1-score": 0.034482758620689655,
+        "support": 44.0
+      },
+      "Major (7.0-<8.0)": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 5.0
+      },
+      "Great (>=8.0)": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "accuracy": 0.6657754010695187,
+      "macro avg": {
+        "precision": 0.22593120836080086,
+        "recall": 0.21795935567838232,
+        "f1-score": 0.21933358147678655,
+        "support": 2992.0
+      },
+      "weighted avg": {
+        "precision": 0.6509124667326449,
+        "recall": 0.6657754010695187,
+        "f1-score": 0.6579429878665586,
+        "support": 2992.0
+      }
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "latitude",
+      "importance": 0.2928507166590088
+    },
+    {
+      "feature": "longitude",
+      "importance": 0.2719515664238865
+    },
+    {
+      "feature": "depth",
+      "importance": 0.17882253577541857
+    },
+    {
+      "feature": "Hour",
+      "importance": 0.145699761738661
+    },
+    {
+      "feature": "Month",
+      "importance": 0.09081456995376185
+    },
+    {
+      "feature": "DayNightBand",
+      "importance": 0.01633363590051905
+    },
+    {
+      "feature": "RegionGroup",
+      "importance": 0.0035272135487439777
+    },
+    {
+      "feature": "net",
+      "importance": 0.0
+    },
+    {
+      "feature": "type",
+      "importance": 0.0
+    }
+  ],
+  "encoded_feature_importance_top_20": [
+    {
+      "feature": "numeric__latitude",
+      "importance": 0.2928507166590088
+    },
+    {
+      "feature": "numeric__longitude",
+      "importance": 0.2719515664238865
+    },
+    {
+      "feature": "numeric__depth",
+      "importance": 0.17882253577541857
+    },
+    {
+      "feature": "numeric__Hour",
+      "importance": 0.145699761738661
+    },
+    {
+      "feature": "numeric__Month",
+      "importance": 0.09081456995376185
+    },
+    {
+      "feature": "categorical__DayNightBand_Day (06:00-17:59 UTC)",
+      "importance": 0.008702397573225775
+    },
+    {
+      "feature": "categorical__DayNightBand_Night (18:00-05:59 UTC)",
+      "importance": 0.007631238327293276
+    },
+    {
+      "feature": "categorical__RegionGroup_Western Hemisphere",
+      "importance": 0.0024702145107353577
+    },
+    {
+      "feature": "categorical__RegionGroup_Antarctic/Southern Ocean",
+      "importance": 0.0006030362461958355
+    },
+    {
+      "feature": "categorical__RegionGroup_Eastern Hemisphere",
+      "importance": 0.00045396279181278437
+    },
+    {
+      "feature": "categorical__RegionGroup_Arctic",
+      "importance": 0.0
+    },
+    {
+      "feature": "categorical__net_ak",
+      "importance": 0.0
+    },
+    {
+      "feature": "categorical__net_ci",
+      "importance": 0.0
+    },
+    {
+      "feature": "categorical__net_hv",
+      "importance": 0.0
+    },
+    {
+      "feature": "categorical__net_nc",
+      "importance": 0.0
+    },
+    {
+      "feature": "categorical__net_nn",
+      "importance": 0.0
+    },
+    {
+      "feature": "categorical__net_ok",
+      "importance": 0.0
+    },
+    {
+      "feature": "categorical__net_pr",
+      "importance": 0.0
+    },
+    {
+      "feature": "categorical__net_tx",
+      "importance": 0.0
+    },
+    {
+      "feature": "categorical__net_us",
+      "importance": 0.0
+    }
+  ],
+  "versions": {
+    "python": "3.14.7",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1"
+  },
+  "generated_at_utc": "2026-10-31T19:49:02Z",
+  "artifacts": {
+    "model": "models\\decision_tree\\magnitude_band_decision_tree.joblib",
+    "model_metadata": "models\\decision_tree\\model_metadata.json",
+    "confusion_matrix": "reports\\decision_tree\\confusion_matrix.png",
+    "feature_importance": "reports\\decision_tree\\feature_importance.png",
+    "decision_tree_visualization": "reports\\decision_tree\\decision_tree_visualization.png"
+  },
+  "limitations": [
+    "Classifies recorded catalog events and does not predict future earthquakes.",
+    "Catalog is restricted to magnitude >=4.5 events from 2024-2025.",
+    "MagnitudeBand classes are project-defined and extremely imbalanced.",
+    "The single Great class record cannot appear in both train and test.",
+    "Model predictors describe already recorded events."
+  ]
+}

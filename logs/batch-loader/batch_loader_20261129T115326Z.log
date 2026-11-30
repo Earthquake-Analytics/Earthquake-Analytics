@@ -1,0 +1,229 @@
+=== Earthquake Analytics Docker Batch Loader ===
+Timestamp (UTC): 20261129T115326Z
+Target host: postgres-dw:5432 database=earthquake_analytics_test user=postgres
+[1/7] Waiting for PostgreSQL health...
+Connected to database 'earthquake_analytics_test'.
+[2/7] Creating schemas, audit, staging, dimensions, facts, constraints, and indexes...
+psql:sql/00_create_schemas.sql:2: NOTICE:  schema "earthquake_dw" already exists, skipping
+CREATE SCHEMA
+psql:sql/00_create_schemas.sql:3: NOTICE:  schema "earthquake_stage" already exists, skipping
+CREATE SCHEMA
+psql:sql/01_create_audit_tables.sql:29: NOTICE:  relation "etl_batch_audit" already exists, skipping
+CREATE TABLE
+psql:sql/01_create_audit_tables.sql:52: NOTICE:  relation "event_change_history" already exists, skipping
+CREATE TABLE
+psql:sql/01_create_audit_tables.sql:55: NOTICE:  relation "event_change_history_event_time_idx" already exists, skipping
+CREATE INDEX
+psql:sql/01_create_audit_tables.sql:58: NOTICE:  relation "event_change_history_batch_idx" already exists, skipping
+CREATE INDEX
+psql:sql/02_create_staging_tables.sql:46: NOTICE:  relation "stg_usgs_event" already exists, skipping
+CREATE TABLE
+psql:sql/02_create_staging_tables.sql:49: NOTICE:  relation "stg_usgs_event_batch_idx" already exists, skipping
+CREATE INDEX
+psql:sql/03_create_dimensions.sql:15: NOTICE:  relation "dim_date" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:26: NOTICE:  relation "dim_time" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:37: NOTICE:  relation "dim_region" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:49: NOTICE:  relation "dim_location" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:61: NOTICE:  relation "dim_magnitude_band" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:76: NOTICE:  relation "dim_depth_band" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:81: NOTICE:  relation "dim_magnitude_type" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:88: NOTICE:  relation "dim_event_type" already exists, skipping
+CREATE TABLE
+psql:sql/03_create_dimensions.sql:94: NOTICE:  relation "dim_catalog_source" already exists, skipping
+CREATE TABLE
+psql:sql/04_create_fact_tables.sql:62: NOTICE:  relation "fact_seismic_event" already exists, skipping
+CREATE TABLE
+psql:sql/04_create_fact_tables.sql:98: NOTICE:  relation "fact_region_daily_seismicity" already exists, skipping
+CREATE TABLE
+DO
+psql:sql/05_add_constraints_and_indexes.sql:155: NOTICE:  relation "fact_seismic_event_event_time_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:157: NOTICE:  relation "fact_seismic_event_date_region_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:159: NOTICE:  relation "fact_seismic_event_magnitude_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:161: NOTICE:  relation "fact_seismic_event_region_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:163: NOTICE:  relation "fact_seismic_event_magnitude_band_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:165: NOTICE:  relation "fact_seismic_event_depth_band_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:167: NOTICE:  relation "fact_seismic_event_event_type_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:169: NOTICE:  relation "fact_seismic_event_magnitude_type_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:171: NOTICE:  relation "fact_seismic_event_source_batch_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:173: NOTICE:  relation "fact_region_daily_date_region_idx" already exists, skipping
+CREATE INDEX
+psql:sql/05_add_constraints_and_indexes.sql:175: NOTICE:  relation "dim_location_coordinates_idx" already exists, skipping
+CREATE INDEX
+[3/7] Source file: data/processed/usgs_earthquakes_cleaned.csv
+      SHA-256: a8600120f0e03672f85b7f88a94a74cf5a4a17a227acdea3433f19fade4a64c1
+      Data rows (excluding header): 14957
+[4/7] Preparing clean batch audit entry and staging load...
+Cleaning 14957 orphaned unassigned staging rows from an interrupted attempt...
+DELETE 14957
+UPDATE 1
+Created etl_batch_audit batch_id=2.
+Staging cleaned CSV into earthquake_stage.stg_usgs_event...
+COPY 14957
+UPDATE 14957
+Staged rows linked to batch_id=2: 14957
+[5/7] Executing dimension and fact ETL loaders (batch_id=2)...
+ set_config 
+------------
+ 2
+(1 row)
+
+DO
+BEGIN
+INSERT 0 1032
+INSERT 0 24
+COMMIT
+BEGIN
+INSERT 0 8
+INSERT 0 2
+INSERT 0 12
+INSERT 0 5
+INSERT 0 3
+COMMIT
+BEGIN
+INSERT 0 4
+INSERT 0 14955
+COMMIT
+BEGIN
+ set_config 
+------------
+ 2
+(1 row)
+
+DO
+CREATE TABLE
+DO
+LOCK TABLE
+SELECT 14957
+SELECT 1
+INSERT 0 0
+SELECT 14957
+DO
+INSERT 0 14957
+UPDATE 1
+ set_config 
+------------
+ true
+(1 row)
+
+DO
+ set_config 
+------------
+ 2
+(1 row)
+
+DELETE 0
+INSERT 0 1709
+UPDATE 1
+DO
+COMMIT
+[6/7] Installing optional reporting views and running reconciliation checks...
+CREATE VIEW
+CREATE VIEW
+ batch_id |                 source_file                 |                          source_sha256                           | expected_row_count | staged_row_count | inserted_event_count | updated_event_count |  status   | reconciliation_status |                explanation                 
+----------+---------------------------------------------+------------------------------------------------------------------+--------------------+------------------+----------------------+---------------------+-----------+-----------------------+--------------------------------------------
+        2 | data/processed/usgs_earthquakes_cleaned.csv | a8600120f0e03672f85b7f88a94a74cf5a4a17a227acdea3433f19fade4a64c1 |              14957 |            14957 |                14957 |                   0 | succeeded | PASS                  | Batch status and recorded row count agree.
+(1 row)
+
+ staged_event_ids_missing_from_fact | reconciliation_status |                  explanation                  | sample_event_ids 
+------------------------------------+-----------------------+-----------------------------------------------+------------------
+                                  0 | PASS                  | Every staged event ID has a current fact row. | 
+(1 row)
+
+ missing_event_id | reconciliation_status 
+------------------+-----------------------
+(0 rows)
+
+ warehouse_event_ids_absent_from_this_batch | prior_successful_batch_exists | reconciliation_status |                       explanation                       | sample_event_ids 
+--------------------------------------------+-------------------------------+-----------------------+---------------------------------------------------------+------------------
+                                          0 | f                             | PASS                  | Every current warehouse event is present in this batch. | 
+(1 row)
+
+ warehouse_event_id_absent_from_batch | reconciliation_status 
+--------------------------------------+-----------------------
+(0 rows)
+
+ source_rows | matched_warehouse_rows | source_minimum_event_timestamp_utc | warehouse_minimum_event_timestamp_utc | source_maximum_event_timestamp_utc | warehouse_maximum_event_timestamp_utc | source_minimum_magnitude | warehouse_minimum_magnitude | source_maximum_magnitude | warehouse_maximum_magnitude | reconciliation_status 
+-------------+------------------------+------------------------------------+---------------------------------------+------------------------------------+---------------------------------------+--------------------------+-----------------------------+--------------------------+-----------------------------+-----------------------
+       14957 |                  14957 | 2024-01-01 00:37:09.096+00         | 2024-01-01 00:37:09.096+00            | 2025-12-31 23:04:28.213+00         | 2025-12-31 23:04:28.213+00            |                      4.5 |             4.5000000000000 |                      8.8 |             8.8000000000000 | PASS
+(1 row)
+
+ event_year_utc | source_event_count | warehouse_event_count | reconciliation_status 
+----------------+--------------------+-----------------------+-----------------------
+           2024 |               6397 |                  6397 | PASS
+           2025 |               8560 |                  8560 | PASS
+(2 rows)
+
+ event_type | source_event_count | warehouse_event_count | reconciliation_status 
+------------+--------------------+-----------------------+-----------------------
+ earthquake |              14955 |                 14955 | PASS
+ landslide  |                  2 |                     2 | PASS
+(2 rows)
+
+   magnitude_band    | source_event_count | warehouse_event_count | reconciliation_status 
+---------------------+--------------------+-----------------------+-----------------------
+ Great (>=8.0)       |                  1 |                     1 | PASS
+ Light (4.5-<5.0)    |              11320 |                 11320 | PASS
+ Major (7.0-<8.0)    |                 25 |                    25 | PASS
+ Moderate (5.0-<6.0) |               3393 |                  3393 | PASS
+ Strong (6.0-<7.0)   |                218 |                   218 | PASS
+(5 rows)
+
+        depth_band        | source_event_count | warehouse_event_count | reconciliation_status 
+--------------------------+--------------------+-----------------------+-----------------------
+ Deep (>300 km)           |                600 |                   600 | PASS
+ Intermediate (70-300 km) |               2568 |                  2568 | PASS
+ Shallow (<70 km)         |              11789 |                 11789 | PASS
+(3 rows)
+
+       region_group       | source_event_count | warehouse_event_count | reconciliation_status 
+--------------------------+--------------------+-----------------------+-----------------------
+ Antarctic/Southern Ocean |                188 |                   188 | PASS
+ Arctic                   |                151 |                   151 | PASS
+ Eastern Hemisphere       |               9985 |                  9985 | PASS
+ Western Hemisphere       |               4633 |                  4633 | PASS
+(4 rows)
+
+ missing_nst | missing_gap | missing_dmin | missing_horizontal_error | missing_magnitude_error | missing_magnitude_nst 
+-------------+-------------+--------------+--------------------------+-------------------------+-----------------------
+          54 |          57 |           57 |                       57 |                      78 |                    58
+(1 row)
+
+ independently_derived_region_date_rows | stored_region_date_rows | mismatched_region_date_rows | reconciliation_status 
+----------------------------------------+-------------------------+-----------------------------+-----------------------
+                                   1709 |                    1709 |                           0 | PASS
+(1 row)
+
+ region_name | utc_date | derived_event_count | stored_event_count | derived_strong_event_count | stored_strong_event_count | derived_significant_event_count | stored_significant_event_count | derived_shallow_event_count | stored_shallow_event_count | derived_magnitude_sum | stored_magnitude_sum | derived_depth_sum_km | stored_depth_sum_km 
+-------------+----------+---------------------+--------------------+----------------------------+---------------------------+---------------------------------+--------------------------------+-----------------------------+----------------------------+-----------------------+----------------------+----------------------+---------------------
+(0 rows)
+
+ event_fact_rows | daily_fact_event_total | stored_daily_groups | event_fact_region_date_groups | reconciliation_status |                                      explanation                                       
+-----------------+------------------------+---------------------+-------------------------------+-----------------------+----------------------------------------------------------------------------------------
+           14957 |                  14957 |                1709 |                          1709 | PASS                  | Grand totals and region-date group counts agree; per-group equality is reported above.
+(1 row)
+
+ stored_daily_groups | invalid_zero_or_negative_days | invalid_subcount_rows | reconciliation_status 
+---------------------+-------------------------------+-----------------------+-----------------------
+                1709 |                             0 |                     0 | PASS
+(1 row)
+
+[7/7] Running OLAP validation, OLAP queries, and export parity comparison...
+psql:sql/41_validate_olap.sql:177: ERROR:  Initial warehouse batch 1 is not succeeded
+CONTEXT:  PL/pgSQL function inline_code_block line 27 at RAISE
+[ERROR] Batch loader failed with exit code 3.

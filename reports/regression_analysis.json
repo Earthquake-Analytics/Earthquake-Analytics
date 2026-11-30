@@ -1,0 +1,406 @@
+{
+  "analysis": "retrospective catalog magnitude estimation",
+  "dataset_path": "data\\processed\\usgs_earthquakes_cleaned.csv",
+  "source_rows": 14957,
+  "rows_used": 14957,
+  "train_year_utc": 2024,
+  "test_year_utc": 2025,
+  "train_rows": 6397,
+  "test_rows": 8560,
+  "target": "mag",
+  "features": [
+    "depth",
+    "latitude",
+    "longitude",
+    "nst",
+    "gap",
+    "rms",
+    "RegionGroup",
+    "type",
+    "net"
+  ],
+  "excluded_fields": [
+    "id",
+    "magType",
+    "magError",
+    "magNst",
+    "MagnitudeBand",
+    "IsStrongEvent",
+    "IsSignificantEvent",
+    "Year",
+    "updated",
+    "month_sin",
+    "month_cos",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "target_minimum": 4.5,
+  "target_maximum": 8.8,
+  "target_test_mean": 4.8100931853964,
+  "event_type_counts": {
+    "earthquake": 14955,
+    "landslide": 2
+  },
+  "models": [
+    {
+      "name": "Training-mean baseline",
+      "mae": 0.26349607631226607,
+      "mse": 0.13661697595117586,
+      "rmse": 0.3696173371896614,
+      "r2": -0.0021103124443797583,
+      "coefficients": null
+    },
+    {
+      "name": "Simple linear regression",
+      "mae": 0.26321798015349956,
+      "mse": 0.1363897581486729,
+      "rmse": 0.3693098403084772,
+      "r2": -0.00044362862654634405,
+      "coefficients": [
+        {
+          "feature": "numeric__depth",
+          "coefficient": -7.32090801116434e-05
+        }
+      ]
+    },
+    {
+      "name": "Multiple linear regression",
+      "mae": 0.19964208144656573,
+      "mse": 0.08621670903952322,
+      "rmse": 0.2936268193464678,
+      "r2": 0.36758479221206064,
+      "coefficients": [
+        {
+          "feature": "categorical__net_nn",
+          "coefficient": 0.8287985315859141
+        },
+        {
+          "feature": "categorical__net_us",
+          "coefficient": -0.4271116900880096
+        },
+        {
+          "feature": "categorical__net_ci",
+          "coefficient": -0.4033491723353018
+        },
+        {
+          "feature": "categorical__net_nc",
+          "coefficient": 0.3121325479693257
+        },
+        {
+          "feature": "categorical__net_ak",
+          "coefficient": -0.25411074618844587
+        },
+        {
+          "feature": "categorical__net_tx",
+          "coefficient": -0.20519077995240537
+        },
+        {
+          "feature": "numeric__rms",
+          "coefficient": 0.1454539877554051
+        },
+        {
+          "feature": "categorical__net_hv",
+          "coefficient": 0.07703953982418155
+        },
+        {
+          "feature": "categorical__net_pr",
+          "coefficient": 0.075948093906566
+        },
+        {
+          "feature": "categorical__RegionGroup_Arctic",
+          "coefficient": -0.029814021928455926
+        },
+        {
+          "feature": "categorical__RegionGroup_Western Hemisphere",
+          "coefficient": 0.023237234515928427
+        },
+        {
+          "feature": "categorical__RegionGroup_Eastern Hemisphere",
+          "coefficient": 0.007837741739271275
+        },
+        {
+          "feature": "categorical__net_ok",
+          "coefficient": -0.004156324721825024
+        },
+        {
+          "feature": "numeric__nst",
+          "coefficient": 0.004110041524752465
+        },
+        {
+          "feature": "numeric__latitude",
+          "coefficient": -0.002746298675882298
+        },
+        {
+          "feature": "numeric__gap",
+          "coefficient": -0.0016092886276711366
+        },
+        {
+          "feature": "categorical__RegionGroup_Antarctic/Southern Ocean",
+          "coefficient": -0.0012609543267439593
+        },
+        {
+          "feature": "numeric__depth",
+          "coefficient": -0.0005376237804678495
+        },
+        {
+          "feature": "numeric__longitude",
+          "coefficient": -7.396857789650425e-06
+        },
+        {
+          "feature": "categorical__type_earthquake",
+          "coefficient": -9.194034422677078e-17
+        }
+      ]
+    },
+    {
+      "name": "Ridge regression",
+      "mae": 0.19905325372029256,
+      "mse": 0.08584356145711738,
+      "rmse": 0.29299071906310853,
+      "r2": 0.3703218974494523,
+      "coefficients": [
+        {
+          "feature": "categorical__net_us",
+          "coefficient": -0.2392741822219516
+        },
+        {
+          "feature": "numeric__nst",
+          "coefficient": 0.21388425744113432
+        },
+        {
+          "feature": "categorical__net_nc",
+          "coefficient": 0.13974316381457408
+        },
+        {
+          "feature": "categorical__net_ci",
+          "coefficient": -0.11956420996991213
+        },
+        {
+          "feature": "categorical__net_pr",
+          "coefficient": 0.10515099385422427
+        },
+        {
+          "feature": "categorical__net_nn",
+          "coefficient": 0.09188046266880985
+        },
+        {
+          "feature": "numeric__latitude",
+          "coefficient": -0.07803731733924257
+        },
+        {
+          "feature": "numeric__gap",
+          "coefficient": -0.06592603707378006
+        },
+        {
+          "feature": "numeric__depth",
+          "coefficient": -0.06240090457964087
+        },
+        {
+          "feature": "categorical__net_hv",
+          "coefficient": 0.05983579458084265
+        },
+        {
+          "feature": "categorical__net_ak",
+          "coefficient": -0.04733557199758605
+        },
+        {
+          "feature": "numeric__rms",
+          "coefficient": 0.0291655288011876
+        },
+        {
+          "feature": "categorical__RegionGroup_Arctic",
+          "coefficient": -0.028416953625694245
+        },
+        {
+          "feature": "categorical__RegionGroup_Western Hemisphere",
+          "coefficient": 0.023457587516733328
+        },
+        {
+          "feature": "categorical__net_ok",
+          "coefficient": 0.016250214338814475
+        },
+        {
+          "feature": "categorical__net_tx",
+          "coefficient": -0.006686665067818401
+        },
+        {
+          "feature": "categorical__RegionGroup_Eastern Hemisphere",
+          "coefficient": 0.006351208108877023
+        },
+        {
+          "feature": "categorical__RegionGroup_Antarctic/Southern Ocean",
+          "coefficient": -0.0013918419999421046
+        },
+        {
+          "feature": "numeric__longitude",
+          "coefficient": -0.0007321068845475855
+        },
+        {
+          "feature": "categorical__type_earthquake",
+          "coefficient": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Random Forest",
+      "mae": 0.17768964196360748,
+      "mse": 0.0713304737728206,
+      "rmse": 0.26707765494855723,
+      "r2": 0.476778029511993,
+      "coefficients": null
+    }
+  ],
+  "selected_model": "Random Forest",
+  "feature_importance_top": [
+    {
+      "feature": "numeric__nst",
+      "importance": 0.46768051809448113
+    },
+    {
+      "feature": "numeric__gap",
+      "importance": 0.1703367535771426
+    },
+    {
+      "feature": "numeric__latitude",
+      "importance": 0.1293171537716913
+    },
+    {
+      "feature": "numeric__depth",
+      "importance": 0.08745708491635956
+    },
+    {
+      "feature": "numeric__longitude",
+      "importance": 0.0784398064733662
+    },
+    {
+      "feature": "numeric__rms",
+      "importance": 0.06375352000171869
+    },
+    {
+      "feature": "categorical__RegionGroup_Western Hemisphere",
+      "importance": 0.0012517870130524275
+    },
+    {
+      "feature": "categorical__net_us",
+      "importance": 0.0010395112600187406
+    },
+    {
+      "feature": "categorical__RegionGroup_Eastern Hemisphere",
+      "importance": 0.0005483877229976042
+    },
+    {
+      "feature": "categorical__net_ak",
+      "importance": 0.0001071957314013396
+    }
+  ],
+  "plot_path": "reports\\figures\\regression_actual_vs_predicted.svg",
+  "residual_plot_path": "reports\\figures\\regression_residual_diagnostics.svg",
+  "diagnostics": {
+    "residual_mean": 0.04674643599941443,
+    "residual_std": 0.28989877141768317,
+    "outlier_threshold_abs_residual": 0.8696963142530495,
+    "outlier_count_abs_residual_over_3sd": 159,
+    "residual_fitted_abs_correlation": 0.3296653481817636,
+    "residual_variance_by_fitted_bin": [
+      {
+        "fitted_bin": "(4.138999999999999, 4.511]",
+        "count": 856,
+        "residual_variance": 0.03553139671042551
+      },
+      {
+        "fitted_bin": "(4.511, 4.584]",
+        "count": 856,
+        "residual_variance": 0.028790889445483418
+      },
+      {
+        "fitted_bin": "(4.584, 4.639]",
+        "count": 856,
+        "residual_variance": 0.03130880670622094
+      },
+      {
+        "fitted_bin": "(4.639, 4.686]",
+        "count": 856,
+        "residual_variance": 0.041823959711303246
+      },
+      {
+        "fitted_bin": "(4.686, 4.731]",
+        "count": 856,
+        "residual_variance": 0.03915745634222729
+      },
+      {
+        "fitted_bin": "(4.731, 4.778]",
+        "count": 856,
+        "residual_variance": 0.06031363329069381
+      },
+      {
+        "fitted_bin": "(4.778, 4.838]",
+        "count": 856,
+        "residual_variance": 0.08116581765552706
+      },
+      {
+        "fitted_bin": "(4.838, 4.917]",
+        "count": 856,
+        "residual_variance": 0.08143086515499354
+      },
+      {
+        "fitted_bin": "(4.917, 5.05]",
+        "count": 856,
+        "residual_variance": 0.14666236739812
+      },
+      {
+        "fitted_bin": "(5.05, 6.725]",
+        "count": 856,
+        "residual_variance": 0.266965519190152
+      }
+    ],
+    "interpretation": "A nonzero association between fitted magnitude and absolute residuals, or changing residual variance across fitted bins, can indicate heteroscedasticity; this diagnostic is descriptive."
+  },
+  "multicollinearity": {
+    "vif": [
+      {
+        "feature": "depth",
+        "vif": 1.092647175786827
+      },
+      {
+        "feature": "latitude",
+        "vif": 1.2868809286954699
+      },
+      {
+        "feature": "longitude",
+        "vif": 1.1582381541319307
+      },
+      {
+        "feature": "nst",
+        "vif": 1.4843907463399286
+      },
+      {
+        "feature": "gap",
+        "vif": 1.3434992396547991
+      },
+      {
+        "feature": "rms",
+        "vif": 1.0205474208424905
+      }
+    ]
+  },
+  "simple_regression_predictor": [
+    "depth"
+  ],
+  "catalog_quality_predictors": [
+    "nst",
+    "gap",
+    "rms"
+  ],
+  "python_version": "3.14.7",
+  "scikit_learn_version": "1.9.1",
+  "pandas_version": "3.1.0",
+  "numpy_version": "2.5.4",
+  "generated_at_utc": "2026-11-19T18:37:42Z",
+  "limitations": [
+    "The source catalog is truncated to magnitude >= 4.5.",
+    "Only 2024 is used for training and 2025 for temporal holdout.",
+    "Inputs describe cataloged events and are not a validated pre-event earthquake forecasting feature set.",
+    "Magnitude estimates do not represent damage, hazard, or future earthquake occurrence.",
+    "Results are descriptive model evaluation, not causal findings."
+  ]
+}

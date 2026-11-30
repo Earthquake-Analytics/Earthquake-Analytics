@@ -1,0 +1,7 @@
+event_year_utc,depth_band,event_count,percent_of_year
+2024,Deep (>300 km),314,4.91
+2024,Intermediate (70-300 km),1240,19.38
+2024,Shallow (<70 km),4843,75.71
+2025,Deep (>300 km),286,3.34
+2025,Intermediate (70-300 km),1328,15.51
+2025,Shallow (<70 km),6946,81.14

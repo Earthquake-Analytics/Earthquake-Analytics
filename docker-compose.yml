@@ -1,0 +1,58 @@
+networks:
+  earthquake_net:
+    name: earthquake_net
+    driver: bridge
+
+volumes:
+  pg_dw_data:
+    name: earthquake_pg_dw_data
+
+services:
+  postgres-dw:
+    image: postgres:18
+    container_name: earthquake-postgres-dw
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5434:5432"
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-earthquake_analytics_test}
+      POSTGRES_USER: ${PGUSER:-postgres}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-earthquake_dw_local}
+      TZ: UTC
+      PGTZ: UTC
+    volumes:
+      - pg_dw_data:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-postgres} -d $${POSTGRES_DB:-earthquake_analytics_test}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    mem_limit: 512m
+    networks:
+      - earthquake_net
+
+  batch-loader:
+    image: postgres:18
+    container_name: earthquake-batch-loader
+    restart: "no"
+    depends_on:
+      postgres-dw:
+        condition: service_healthy
+    working_dir: /workspace
+    environment:
+      PGHOST: postgres-dw
+      PGPORT: "5432"
+      PGDATABASE: ${PGDATABASE:-earthquake_analytics_test}
+      PGUSER: ${PGUSER:-postgres}
+      PGPASSWORD: ${PGPASSWORD:-earthquake_dw_local}
+    volumes:
+      - ./sql:/workspace/sql:ro
+      - ./data:/workspace/data:ro
+      - ./reports/olap_exports:/workspace/reports/olap_exports:ro
+      - ./docker/batch-loader:/docker/batch-loader:ro
+      - ./logs/batch-loader:/logs
+    entrypoint: [ "bash", "/docker/batch-loader/run_batch_load.sh" ]
+    mem_limit: 256m
+    networks:
+      - earthquake_net

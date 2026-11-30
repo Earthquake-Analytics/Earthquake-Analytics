@@ -1,0 +1,19 @@
+# Virtual environments and local Python caches
+.venv/
+.venv-dashboard/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets and local environment overrides
+.env
+.env.*
+!.env.example
+
+# Version control
+.git/
+.gitignore

@@ -1,0 +1,70 @@
+{
+  "source": "USGS Earthquake Hazards Program FDSN Event Web Service",
+  "source_url": "https://earthquake.usgs.gov/fdsnws/event/1",
+  "query_url": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+  "count_endpoint_url": "https://earthquake.usgs.gov/fdsnws/event/1/count?format=geojson&starttime=2024-01-01T00%3A00%3A00Z&endtime=2025-12-31T23%3A59%3A59.999Z&minmagnitude=4.5",
+  "extraction_started_utc": "2026-10-28T16:16:40Z",
+  "extraction_completed_utc": "2026-10-28T16:16:43Z",
+  "extraction_timestamp_utc": "2026-10-28T16:16:43Z",
+  "filters": {
+    "starttime": "2024-01-01T00:00:00Z",
+    "endtime": "2025-12-31T23:59:59.999Z",
+    "date_range_utc": {
+      "from_inclusive": "2024-01-01",
+      "through_inclusive": "2025-12-31"
+    },
+    "minmagnitude": 4.5,
+    "orderby": "time-asc",
+    "format": "csv",
+    "geographic_scope": "Global: no latitude or longitude bounds supplied; the API default scope is latitude -90 to 90 and longitude -180 to 180."
+  },
+  "download_method": "USGS CSV query with count preflight and offset pagination",
+  "page_limit": 20000,
+  "expected_row_count_from_count_endpoint": 14957,
+  "final_row_count_from_count_endpoint": 14957,
+  "actual_row_count": 14957,
+  "columns": [
+    "time",
+    "latitude",
+    "longitude",
+    "depth",
+    "mag",
+    "magType",
+    "nst",
+    "gap",
+    "dmin",
+    "rms",
+    "net",
+    "id",
+    "updated",
+    "place",
+    "type",
+    "horizontalError",
+    "depthError",
+    "magError",
+    "magNst",
+    "status",
+    "locationSource",
+    "magSource"
+  ],
+  "pagination_necessary": false,
+  "api_result_truncated_at_page_limit": false,
+  "partitioning_necessary": false,
+  "partitioning_used": false,
+  "requests": [
+    {
+      "type": "count_preflight",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/count?format=geojson&starttime=2024-01-01T00%3A00%3A00Z&endtime=2025-12-31T23%3A59%3A59.999Z&minmagnitude=4.5"
+    },
+    {
+      "offset": 1,
+      "returned_rows": 14957,
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2024-01-01T00%3A00%3A00Z&endtime=2025-12-31T23%3A59%3A59.999Z&minmagnitude=4.5&orderby=time-asc&limit=20000&offset=1"
+    },
+    {
+      "type": "count_postflight",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/count?format=geojson&starttime=2024-01-01T00%3A00%3A00Z&endtime=2025-12-31T23%3A59%3A59.999Z&minmagnitude=4.5"
+    }
+  ],
+  "csv_file": "C:\\Users\\Nachiket\\OneDrive\\Desktop\\Earthquake-Analytics\\data\\raw\\usgs_earthquakes_2024_2025_m4_5.csv"
+}

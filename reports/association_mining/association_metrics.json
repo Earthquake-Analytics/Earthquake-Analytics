@@ -1,0 +1,140 @@
+{
+  "analysis": "Apriori association rule mining over categorical USGS catalog records",
+  "dataset_path": "data\\processed\\usgs_earthquakes_cleaned.csv",
+  "dataset_sha256": "a8600120f0e03672f85b7f88a94a74cf5a4a17a227acdea3433f19fade4a64c1",
+  "transactions": 14957,
+  "categorical_fields": [
+    "DepthBand",
+    "MagnitudeBand",
+    "RegionGroup",
+    "DayNightBand",
+    "QualityBand",
+    "type",
+    "net"
+  ],
+  "items_per_transaction": 7,
+  "missing_or_blank_values_replaced_by_missing_item": {
+    "DepthBand": 0,
+    "MagnitudeBand": 0,
+    "RegionGroup": 0,
+    "DayNightBand": 0,
+    "QualityBand": 0,
+    "type": 0,
+    "net": 0
+  },
+  "one_hot_item_count": 28,
+  "frequent_itemsets_at_selected_support": 248,
+  "frequent_itemsets_with_multiple_items_at_selected_support": 233,
+  "selected_min_support": 0.01,
+  "selected_min_confidence": 0.9,
+  "max_itemset_length": 3,
+  "rules_found_at_selected_thresholds": 245,
+  "rules_exported": 100,
+  "max_exported_rules": 100,
+  "threshold_experiments": [
+    {
+      "min_support": 0.05,
+      "min_confidence": 0.6,
+      "frequent_itemsets": 178,
+      "frequent_itemsets_with_multiple_items": 167,
+      "rules_found": 374
+    },
+    {
+      "min_support": 0.05,
+      "min_confidence": 0.75,
+      "frequent_itemsets": 178,
+      "frequent_itemsets_with_multiple_items": 167,
+      "rules_found": 273
+    },
+    {
+      "min_support": 0.05,
+      "min_confidence": 0.9,
+      "frequent_itemsets": 178,
+      "frequent_itemsets_with_multiple_items": 167,
+      "rules_found": 177
+    },
+    {
+      "min_support": 0.02,
+      "min_confidence": 0.6,
+      "frequent_itemsets": 207,
+      "frequent_itemsets_with_multiple_items": 195,
+      "rules_found": 415
+    },
+    {
+      "min_support": 0.02,
+      "min_confidence": 0.75,
+      "frequent_itemsets": 207,
+      "frequent_itemsets_with_multiple_items": 195,
+      "rules_found": 306
+    },
+    {
+      "min_support": 0.02,
+      "min_confidence": 0.9,
+      "frequent_itemsets": 207,
+      "frequent_itemsets_with_multiple_items": 195,
+      "rules_found": 201
+    },
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.6,
+      "frequent_itemsets": 248,
+      "frequent_itemsets_with_multiple_items": 233,
+      "rules_found": 470
+    },
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.75,
+      "frequent_itemsets": 248,
+      "frequent_itemsets_with_multiple_items": 233,
+      "rules_found": 360
+    },
+    {
+      "min_support": 0.01,
+      "min_confidence": 0.9,
+      "frequent_itemsets": 248,
+      "frequent_itemsets_with_multiple_items": 233,
+      "rules_found": 245
+    }
+  ],
+  "top_rule": {
+    "antecedents": "RegionGroup=Antarctic/Southern Ocean",
+    "consequents": "DepthBand=Shallow (<70 km) AND net=us",
+    "support": 0.012569365514474828,
+    "confidence": 1.0,
+    "lift": 1.2790319822131007
+  },
+  "charts": [
+    "top_item_support.png",
+    "threshold_experiment.png",
+    "strongest_rules_by_lift.png"
+  ],
+  "settings": {
+    "support_thresholds_tested": [
+      0.05,
+      0.02,
+      0.01
+    ],
+    "confidence_thresholds_tested": [
+      0.6,
+      0.75,
+      0.9
+    ],
+    "max_itemset_length": 3,
+    "maximum_exported_rules": 100,
+    "apriori_low_memory": true,
+    "random_state": 42
+  },
+  "library_versions": {
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "mlxtend": "0.25.0"
+  },
+  "generated_at_utc": "2026-10-31T19:42:42Z",
+  "interpretation_limitations": [
+    "Association does not imply causation.",
+    "These catalog-level rules cannot predict earthquakes.",
+    "The catalog is restricted to magnitude >= 4.5 and 2024-2025.",
+    "The bands and region groups are project-defined categories.",
+    "Rare categories may have unstable estimates despite minimum support."
+  ]
+}

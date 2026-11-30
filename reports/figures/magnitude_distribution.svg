@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img">
+<style>text{font-family:Arial,sans-serif;fill:#263238}.title{font-size:27px;font-weight:bold}.subtitle{font-size:15px;fill:#52616b}.axis{stroke:#607d8b;stroke-width:1}.grid{stroke:#dbe3e7;stroke-width:1}.label{font-size:13px}.small{font-size:11px;fill:#52616b}</style>
+<rect width="1200" height="720" fill="#ffffff"/>
+<text class="title" x="70" y="42">Magnitude distribution</text>
+<text class="subtitle" x="70" y="68">14,957 records; bins show observed values.</text>
+<line class="grid" x1="90" y1="610.0" x2="1140" y2="610.0"/>
+<text class="small" text-anchor="end" x="80" y="614.0">0</text>
+<line class="grid" x1="90" y1="510.0" x2="1140" y2="510.0"/>
+<text class="small" text-anchor="end" x="80" y="514.0">1714</text>
+<line class="grid" x1="90" y1="410.0" x2="1140" y2="410.0"/>
+<text class="small" text-anchor="end" x="80" y="414.0">3428</text>
+<line class="grid" x1="90" y1="310.0" x2="1140" y2="310.0"/>
+<text class="small" text-anchor="end" x="80" y="314.0">5141</text>
+<line class="grid" x1="90" y1="210.0" x2="1140" y2="210.0"/>
+<text class="small" text-anchor="end" x="80" y="214.0">6855</text>
+<line class="grid" x1="90" y1="110.0" x2="1140" y2="110.0"/>
+<text class="small" text-anchor="end" x="80" y="114.0">8569</text>
+<rect x="91.0" y="110.0" width="50.5" height="500.0" fill="#1976a5"><title>8,569 events</title></rect>
+<rect x="143.5" y="449.5" width="50.5" height="160.5" fill="#1976a5"><title>2,751 events</title></rect>
+<rect x="196.0" y="511.8" width="50.5" height="98.2" fill="#1976a5"><title>1,683 events</title></rect>
+<rect x="248.5" y="560.9" width="50.5" height="49.1" fill="#1976a5"><title>841 events</title></rect>
+<rect x="301.0" y="585.3" width="50.5" height="24.7" fill="#1976a5"><title>424 events</title></rect>
+<rect x="353.5" y="593.1" width="50.5" height="16.9" fill="#1976a5"><title>289 events</title></rect>
+<rect x="406.0" y="597.7" width="50.5" height="12.3" fill="#1976a5"><title>211 events</title></rect>
+<rect x="458.5" y="605.7" width="50.5" height="4.3" fill="#1976a5"><title>74 events</title></rect>
+<rect x="511.0" y="607.5" width="50.5" height="2.5" fill="#1976a5"><title>42 events</title></rect>
+<rect x="563.5" y="608.5" width="50.5" height="1.5" fill="#1976a5"><title>26 events</title></rect>
+<rect x="616.0" y="609.1" width="50.5" height="0.9" fill="#1976a5"><title>15 events</title></rect>
+<rect x="668.5" y="609.3" width="50.5" height="0.7" fill="#1976a5"><title>12 events</title></rect>
+<rect x="721.0" y="609.8" width="50.5" height="0.2" fill="#1976a5"><title>4 events</title></rect>
+<rect x="773.5" y="609.4" width="50.5" height="0.6" fill="#1976a5"><title>10 events</title></rect>
+<rect x="826.0" y="609.8" width="50.5" height="0.2" fill="#1976a5"><title>4 events</title></rect>
+<rect x="878.5" y="609.9" width="50.5" height="0.1" fill="#1976a5"><title>1 events</title></rect>
+<rect x="931.0" y="610.0" width="50.5" height="0.0" fill="#1976a5"><title>0 events</title></rect>
+<rect x="983.5" y="610.0" width="50.5" height="0.0" fill="#1976a5"><title>0 events</title></rect>
+<rect x="1036.0" y="610.0" width="50.5" height="0.0" fill="#1976a5"><title>0 events</title></rect>
+<rect x="1088.5" y="609.9" width="50.5" height="0.1" fill="#1976a5"><title>1 events</title></rect>
+<text class="small" text-anchor="middle" x="90.0" y="634">4.5</text>
+<text class="small" text-anchor="middle" x="300.0" y="634">5.4</text>
+<text class="small" text-anchor="middle" x="510.0" y="634">6.2</text>
+<text class="small" text-anchor="middle" x="720.0" y="634">7.1</text>
+<text class="small" text-anchor="middle" x="930.0" y="634">7.9</text>
+<text class="small" text-anchor="middle" x="1140.0" y="634">8.8</text>
+<line class="axis" x1="90" y1="610" x2="1140" y2="610"/>
+<line class="axis" x1="90" y1="110" x2="90" y2="610"/>
+<text class="label" text-anchor="middle" x="615.0" y="675">Magnitude (USGS reported value)</text>
+<text class="label" text-anchor="middle" transform="translate(25 360.0) rotate(-90)">Event count</text>
+</svg>

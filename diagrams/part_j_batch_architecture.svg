@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Earthquake Analytics batch processing architecture</title>
+  <desc id="desc">Implemented batch architecture from USGS ComCat through CSV extraction, curation, PostgreSQL warehouse, OLAP, and prepared reporting.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f9fc"/><stop offset="1" stop-color="#eaf1f7"/>
+    </linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#12365a"/><stop offset="1" stop-color="#176b87"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#17324d" flood-opacity=".12"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1L11 6L1 11Z" fill="#43809a"/>
+    </marker>
+    <style>
+      text{font-family:Segoe UI,Arial,sans-serif;fill:#17324d}
+      .title{font-size:34px;font-weight:700;fill:#fff}
+      .subtitle{font-size:16px;fill:#d7e8f1}
+      .stage{font-size:13px;font-weight:700;letter-spacing:1.2px;fill:#5a7185}
+      .cardtitle{font-size:19px;font-weight:700}
+      .body{font-size:14px;fill:#42596e}
+      .badge{font-size:11px;font-weight:700;letter-spacing:.7px}
+      .foot{font-size:14px;fill:#486174}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1600" height="150" fill="url(#head)"/>
+  <text class="title" x="64" y="67">Batch Processing Architecture</text>
+  <text class="subtitle" x="66" y="104">Implemented snapshot pipeline | deterministic extraction, validation, dimensional warehouse, and OLAP</text>
+  <text class="stage" x="54" y="218">DATA SOURCE</text>
+  <text class="stage" x="319" y="218">INGESTION</text>
+  <text class="stage" x="584" y="218">CURATION</text>
+  <text class="stage" x="849" y="218">WAREHOUSE</text>
+  <text class="stage" x="1114" y="218">ANALYTICS</text>
+  <text class="stage" x="1379" y="218">CONSUMPTION</text>
+  <g filter="url(#shadow)">
+    <rect x="54" y="250" width="220" height="360" rx="18" fill="#fff"/>
+    <rect x="319" y="250" width="220" height="360" rx="18" fill="#fff"/>
+    <rect x="584" y="250" width="220" height="360" rx="18" fill="#fff"/>
+    <rect x="849" y="250" width="220" height="360" rx="18" fill="#fff"/>
+    <rect x="1114" y="250" width="220" height="360" rx="18" fill="#fff"/>
+    <rect x="1379" y="250" width="220" height="360" rx="18" fill="#fff"/>
+  </g>
+  <g fill="#2186a5">
+    <rect x="54" y="250" width="220" height="8" rx="4"/><rect x="319" y="250" width="220" height="8" rx="4"/>
+    <rect x="584" y="250" width="220" height="8" rx="4"/><rect x="849" y="250" width="220" height="8" rx="4"/>
+    <rect x="1114" y="250" width="220" height="8" rx="4"/><rect x="1379" y="250" width="220" height="8" rx="4"/>
+  </g>
+  <g fill="none" stroke="#43809a" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M279 430H310"/><path d="M544 430H575"/><path d="M809 430H840"/>
+    <path d="M1074 430H1105"/><path d="M1339 430H1370"/>
+  </g>
+  <g>
+    <text class="badge" x="74" y="291" fill="#20708a">USGS SOURCE</text>
+    <text class="cardtitle" x="74" y="326">ComCat</text>
+    <text class="body" x="74" y="363"><tspan x="74">Official FDSN Event API</tspan><tspan x="74" dy="23">Global events</tspan><tspan x="74" dy="23">2024–2025 UTC</tspan><tspan x="74" dy="23">Magnitude ≥ 4.5</tspan></text>
+    <text class="badge" x="339" y="291" fill="#20708a">IMPLEMENTED</text>
+    <text class="cardtitle" x="339" y="326">Extract</text>
+    <text class="body" x="339" y="363"><tspan x="339">Python downloader</tspan><tspan x="339" dy="23">Count + partition checks</tspan><tspan x="339" dy="23">CSV + extraction metadata</tspan><tspan x="339" dy="23">Retries and validation</tspan></text>
+    <text class="badge" x="604" y="291" fill="#20708a">IMPLEMENTED</text>
+    <text class="cardtitle" x="604" y="326">Profile &amp; curate</text>
+    <text class="body" x="604" y="363"><tspan x="604">Quality checks</tspan><tspan x="604" dy="23">Derived bands / regions</tspan><tspan x="604" dy="23">Clean CSV (14,957 rows)</tspan><tspan x="604" dy="23">Raw source preserved</tspan></text>
+    <text class="badge" x="869" y="291" fill="#20708a">MEASURED SNAPSHOT</text>
+    <text class="cardtitle" x="869" y="326">PostgreSQL 18</text>
+    <text class="body" x="869" y="363"><tspan x="869">Staging + ETL audit</tspan><tspan x="869" dy="23">Dimensions + history</tspan><tspan x="869" dy="23">Event fact: 14,957</tspan><tspan x="869" dy="23">Region × day: 1,709</tspan></text>
+    <text class="badge" x="1134" y="291" fill="#20708a">IMPLEMENTED</text>
+    <text class="cardtitle" x="1134" y="326">SQL + Python</text>
+    <text class="body" x="1134" y="363"><tspan x="1134">OLAP + reconciliations</tspan><tspan x="1134" dy="23">10 Power BI CSV exports</tspan><tspan x="1134" dy="23">Regression / Apriori / tree</tspan><tspan x="1134" dy="23">PDF findings report</tspan></text>
+    <text class="badge" x="1399" y="291" fill="#a16b12">PARTLY PREPARED</text>
+    <text class="cardtitle" x="1399" y="326">Reports &amp; BI</text>
+    <text class="body" x="1399" y="363"><tspan x="1399">CSV summaries + PDF</tspan><tspan x="1399" dy="23">Power BI guide/checklist</tspan><tspan x="1399" dy="23">Desktop report not built</tspan><tspan x="1399" dy="23">No .pbix verified</tspan></text>
+  </g>
+  <rect x="54" y="672" width="1545" height="120" rx="16" fill="#e1edf4"/>
+  <text x="82" y="714" font-size="17" font-weight="700">Measured project evidence</text>
+  <text class="foot" x="82" y="746">14,957 unique events | 1,709 Region × UTC Date groups | 0 aggregate mismatches | 0 unresolved required dimension keys</text>
+  <text class="foot" x="82" y="774">One read-only warm-cache UTC annual aggregation: 3.776 ms PostgreSQL execution time; not an end-to-end pipeline benchmark.</text>
+</svg>

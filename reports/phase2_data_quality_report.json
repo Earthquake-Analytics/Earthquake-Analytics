@@ -1,0 +1,1613 @@
+{
+  "report_name": "Phase 2 data profiling and quality assessment",
+  "generated_at_utc": "2026-10-28T16:27:53Z",
+  "input_file": "C:\\Users\\Nachiket\\OneDrive\\Desktop\\Earthquake-Analytics\\data\\raw\\usgs_earthquakes_2024_2025_m4_5.csv",
+  "raw_sha256": "c4f8aee3c6edec68c43b35acdd1047bd156092e99f320675ec8f377dae0115ae",
+  "cleaned_file": "C:\\Users\\Nachiket\\OneDrive\\Desktop\\Earthquake-Analytics\\data\\processed\\usgs_earthquakes_cleaned.csv",
+  "raw_profile": {
+    "row_count": 14957,
+    "column_count": 22,
+    "columns": [
+      "time",
+      "latitude",
+      "longitude",
+      "depth",
+      "mag",
+      "magType",
+      "nst",
+      "gap",
+      "dmin",
+      "rms",
+      "net",
+      "id",
+      "updated",
+      "place",
+      "type",
+      "horizontalError",
+      "depthError",
+      "magError",
+      "magNst",
+      "status",
+      "locationSource",
+      "magSource"
+    ],
+    "observed_column_types": {
+      "time": "UTC timestamp",
+      "latitude": "number",
+      "longitude": "number",
+      "depth": "number",
+      "mag": "number",
+      "magType": "categorical/text",
+      "nst": "integer",
+      "gap": "number",
+      "dmin": "number",
+      "rms": "number",
+      "net": "categorical/text",
+      "id": "categorical/text",
+      "updated": "UTC timestamp",
+      "place": "categorical/text",
+      "type": "categorical/text",
+      "horizontalError": "number",
+      "depthError": "number",
+      "magError": "number",
+      "magNst": "integer",
+      "status": "categorical/text",
+      "locationSource": "categorical/text",
+      "magSource": "categorical/text"
+    },
+    "missing_values": {
+      "time": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "latitude": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "longitude": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "depth": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "mag": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "magType": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "nst": {
+        "count": 54,
+        "percentage": 0.361
+      },
+      "gap": {
+        "count": 57,
+        "percentage": 0.3811
+      },
+      "dmin": {
+        "count": 57,
+        "percentage": 0.3811
+      },
+      "rms": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "net": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "id": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "updated": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "place": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "type": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "horizontalError": {
+        "count": 57,
+        "percentage": 0.3811
+      },
+      "depthError": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "magError": {
+        "count": 78,
+        "percentage": 0.5215
+      },
+      "magNst": {
+        "count": 58,
+        "percentage": 0.3878
+      },
+      "status": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "locationSource": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "magSource": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    },
+    "numeric_summary": {
+      "latitude": {
+        "valid_count": 14957,
+        "missing_count": 0,
+        "invalid_nonblank_count": 0,
+        "minimum": -73.2204,
+        "maximum": 87.0815
+      },
+      "longitude": {
+        "valid_count": 14957,
+        "missing_count": 0,
+        "invalid_nonblank_count": 0,
+        "minimum": -179.9944,
+        "maximum": 179.9984
+      },
+      "depth": {
+        "valid_count": 14957,
+        "missing_count": 0,
+        "invalid_nonblank_count": 0,
+        "minimum": 0.0,
+        "maximum": 669.556
+      },
+      "mag": {
+        "valid_count": 14957,
+        "missing_count": 0,
+        "invalid_nonblank_count": 0,
+        "minimum": 4.5,
+        "maximum": 8.8
+      },
+      "nst": {
+        "valid_count": 14903,
+        "missing_count": 54,
+        "invalid_nonblank_count": 0,
+        "minimum": 0.0,
+        "maximum": 619.0
+      },
+      "gap": {
+        "valid_count": 14900,
+        "missing_count": 57,
+        "invalid_nonblank_count": 0,
+        "minimum": 9.0,
+        "maximum": 277.0
+      },
+      "dmin": {
+        "valid_count": 14900,
+        "missing_count": 57,
+        "invalid_nonblank_count": 0,
+        "minimum": 0.0,
+        "maximum": 62.558
+      },
+      "rms": {
+        "valid_count": 14957,
+        "missing_count": 0,
+        "invalid_nonblank_count": 0,
+        "minimum": 0.0,
+        "maximum": 1.74
+      },
+      "horizontalError": {
+        "valid_count": 14900,
+        "missing_count": 57,
+        "invalid_nonblank_count": 0,
+        "minimum": 0.0,
+        "maximum": 26.16
+      },
+      "depthError": {
+        "valid_count": 14957,
+        "missing_count": 0,
+        "invalid_nonblank_count": 0,
+        "minimum": 0.0,
+        "maximum": 32.57
+      },
+      "magError": {
+        "valid_count": 14879,
+        "missing_count": 78,
+        "invalid_nonblank_count": 0,
+        "minimum": 0.0,
+        "maximum": 0.389
+      },
+      "magNst": {
+        "valid_count": 14899,
+        "missing_count": 58,
+        "invalid_nonblank_count": 0,
+        "minimum": 0.0,
+        "maximum": 1027.0
+      }
+    },
+    "timestamp_summary": {
+      "time": {
+        "parsed_count": 14957,
+        "missing_count": 0,
+        "parsing_failure_count": 0,
+        "minimum_utc": "2024-01-01T00:37:09.096000Z",
+        "maximum_utc": "2025-12-31T23:04:28.213000Z"
+      },
+      "updated": {
+        "parsed_count": 14957,
+        "missing_count": 0,
+        "parsing_failure_count": 0,
+        "minimum_utc": "2024-03-09T21:38:09.040000Z",
+        "maximum_utc": "2026-10-28T15:10:41.186000Z"
+      }
+    },
+    "categorical_distributions": {
+      "magType": {
+        "distinct_values": 8,
+        "top_values": [
+          {
+            "value": "mb",
+            "count": 11890,
+            "percentage": 79.4946
+          },
+          {
+            "value": "mww",
+            "count": 2646,
+            "percentage": 17.6907
+          },
+          {
+            "value": "mwr",
+            "count": 345,
+            "percentage": 2.3066
+          },
+          {
+            "value": "ml",
+            "count": 39,
+            "percentage": 0.2607
+          },
+          {
+            "value": "mw",
+            "count": 22,
+            "percentage": 0.1471
+          },
+          {
+            "value": "mwb",
+            "count": 10,
+            "percentage": 0.0669
+          },
+          {
+            "value": "md",
+            "count": 4,
+            "percentage": 0.0267
+          },
+          {
+            "value": "ms_vx",
+            "count": 1,
+            "percentage": 0.0067
+          }
+        ],
+        "full_distribution": {
+          "mb": 11890,
+          "md": 4,
+          "ml": 39,
+          "ms_vx": 1,
+          "mw": 22,
+          "mwb": 10,
+          "mwr": 345,
+          "mww": 2646
+        },
+        "distribution_note": "Full distribution included."
+      },
+      "net": {
+        "distinct_values": 10,
+        "top_values": [
+          {
+            "value": "us",
+            "count": 14845,
+            "percentage": 99.2512
+          },
+          {
+            "value": "ak",
+            "count": 59,
+            "percentage": 0.3945
+          },
+          {
+            "value": "pr",
+            "count": 13,
+            "percentage": 0.0869
+          },
+          {
+            "value": "ci",
+            "count": 13,
+            "percentage": 0.0869
+          },
+          {
+            "value": "nc",
+            "count": 10,
+            "percentage": 0.0669
+          },
+          {
+            "value": "tx",
+            "count": 10,
+            "percentage": 0.0669
+          },
+          {
+            "value": "hv",
+            "count": 3,
+            "percentage": 0.0201
+          },
+          {
+            "value": "nn",
+            "count": 2,
+            "percentage": 0.0134
+          },
+          {
+            "value": "ok",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "uw",
+            "count": 1,
+            "percentage": 0.0067
+          }
+        ],
+        "full_distribution": {
+          "ak": 59,
+          "ci": 13,
+          "hv": 3,
+          "nc": 10,
+          "nn": 2,
+          "ok": 1,
+          "pr": 13,
+          "tx": 10,
+          "us": 14845,
+          "uw": 1
+        },
+        "distribution_note": "Full distribution included."
+      },
+      "id": {
+        "distinct_values": 14957,
+        "top_values": [
+          {
+            "value": "us6000m0w6",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m0wc",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m0wm",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m0x6",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m0x8",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m0x9",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m0xj",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m0xl",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m0xm",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m34g",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m33l",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m34h",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m0xn",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m33v",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m33u",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m0xp",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m0xq",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m33m",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m0xt",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "us6000m33s",
+            "count": 1,
+            "percentage": 0.0067
+          }
+        ],
+        "full_distribution": null,
+        "distribution_note": "High-cardinality field; top 20 values included."
+      },
+      "place": {
+        "distinct_values": 9721,
+        "top_values": [
+          {
+            "value": "South Sandwich Islands region",
+            "count": 389,
+            "percentage": 2.6008
+          },
+          {
+            "value": "south of the Fiji Islands",
+            "count": 264,
+            "percentage": 1.7651
+          },
+          {
+            "value": "Kermadec Islands region",
+            "count": 226,
+            "percentage": 1.511
+          },
+          {
+            "value": "Mid-Indian Ridge",
+            "count": 167,
+            "percentage": 1.1165
+          },
+          {
+            "value": "central Mid-Atlantic Ridge",
+            "count": 156,
+            "percentage": 1.043
+          },
+          {
+            "value": "south of the Kermadec Islands",
+            "count": 139,
+            "percentage": 0.9293
+          },
+          {
+            "value": "southern Mid-Atlantic Ridge",
+            "count": 134,
+            "percentage": 0.8959
+          },
+          {
+            "value": "Volcano Islands, Japan region",
+            "count": 116,
+            "percentage": 0.7756
+          },
+          {
+            "value": "Fiji region",
+            "count": 114,
+            "percentage": 0.7622
+          },
+          {
+            "value": "Kermadec Islands, New Zealand",
+            "count": 114,
+            "percentage": 0.7622
+          },
+          {
+            "value": "Izu Islands, Japan region",
+            "count": 106,
+            "percentage": 0.7087
+          },
+          {
+            "value": "northern Mid-Atlantic Ridge",
+            "count": 100,
+            "percentage": 0.6686
+          },
+          {
+            "value": "Pacific-Antarctic Ridge",
+            "count": 94,
+            "percentage": 0.6285
+          },
+          {
+            "value": "southeast of the Loyalty Islands",
+            "count": 89,
+            "percentage": 0.595
+          },
+          {
+            "value": "western Indian-Antarctic Ridge",
+            "count": 68,
+            "percentage": 0.4546
+          },
+          {
+            "value": "central East Pacific Rise",
+            "count": 67,
+            "percentage": 0.448
+          },
+          {
+            "value": "southern East Pacific Rise",
+            "count": 55,
+            "percentage": 0.3677
+          },
+          {
+            "value": "Drake Passage",
+            "count": 55,
+            "percentage": 0.3677
+          },
+          {
+            "value": "Reykjanes Ridge",
+            "count": 53,
+            "percentage": 0.3543
+          },
+          {
+            "value": "southeast Indian Ridge",
+            "count": 51,
+            "percentage": 0.341
+          }
+        ],
+        "full_distribution": null,
+        "distribution_note": "High-cardinality field; top 20 values included."
+      },
+      "type": {
+        "distinct_values": 2,
+        "top_values": [
+          {
+            "value": "earthquake",
+            "count": 14955,
+            "percentage": 99.9866
+          },
+          {
+            "value": "landslide",
+            "count": 2,
+            "percentage": 0.0134
+          }
+        ],
+        "full_distribution": {
+          "earthquake": 14955,
+          "landslide": 2
+        },
+        "distribution_note": "Full distribution included."
+      },
+      "status": {
+        "distinct_values": 1,
+        "top_values": [
+          {
+            "value": "reviewed",
+            "count": 14957,
+            "percentage": 100.0
+          }
+        ],
+        "full_distribution": {
+          "reviewed": 14957
+        },
+        "distribution_note": "Full distribution included."
+      },
+      "locationSource": {
+        "distinct_values": 11,
+        "top_values": [
+          {
+            "value": "us",
+            "count": 14843,
+            "percentage": 99.2378
+          },
+          {
+            "value": "ak",
+            "count": 59,
+            "percentage": 0.3945
+          },
+          {
+            "value": "pr",
+            "count": 13,
+            "percentage": 0.0869
+          },
+          {
+            "value": "ci",
+            "count": 13,
+            "percentage": 0.0869
+          },
+          {
+            "value": "nc",
+            "count": 10,
+            "percentage": 0.0669
+          },
+          {
+            "value": "tx",
+            "count": 10,
+            "percentage": 0.0669
+          },
+          {
+            "value": "hv",
+            "count": 3,
+            "percentage": 0.0201
+          },
+          {
+            "value": "nn",
+            "count": 2,
+            "percentage": 0.0134
+          },
+          {
+            "value": "spec",
+            "count": 2,
+            "percentage": 0.0134
+          },
+          {
+            "value": "ok",
+            "count": 1,
+            "percentage": 0.0067
+          },
+          {
+            "value": "uw",
+            "count": 1,
+            "percentage": 0.0067
+          }
+        ],
+        "full_distribution": {
+          "ak": 59,
+          "ci": 13,
+          "hv": 3,
+          "nc": 10,
+          "nn": 2,
+          "ok": 1,
+          "pr": 13,
+          "spec": 2,
+          "tx": 10,
+          "us": 14843,
+          "uw": 1
+        },
+        "distribution_note": "Full distribution included."
+      },
+      "magSource": {
+        "distinct_values": 10,
+        "top_values": [
+          {
+            "value": "us",
+            "count": 14845,
+            "percentage": 99.2512
+          },
+          {
+            "value": "ak",
+            "count": 58,
+            "percentage": 0.3878
+          },
+          {
+            "value": "pr",
+            "count": 13,
+            "percentage": 0.0869
+          },
+          {
+            "value": "ci",
+            "count": 13,
+            "percentage": 0.0869
+          },
+          {
+            "value": "nc",
+            "count": 10,
+            "percentage": 0.0669
+          },
+          {
+            "value": "tx",
+            "count": 10,
+            "percentage": 0.0669
+          },
+          {
+            "value": "hv",
+            "count": 3,
+            "percentage": 0.0201
+          },
+          {
+            "value": "guc",
+            "count": 2,
+            "percentage": 0.0134
+          },
+          {
+            "value": "nn",
+            "count": 2,
+            "percentage": 0.0134
+          },
+          {
+            "value": "uw",
+            "count": 1,
+            "percentage": 0.0067
+          }
+        ],
+        "full_distribution": {
+          "ak": 58,
+          "ci": 13,
+          "guc": 2,
+          "hv": 3,
+          "nc": 10,
+          "nn": 2,
+          "pr": 13,
+          "tx": 10,
+          "us": 14845,
+          "uw": 1
+        },
+        "distribution_note": "Full distribution included."
+      }
+    },
+    "event_id_unique_count": 14957,
+    "duplicate_event_id_rows": 0,
+    "duplicate_complete_rows": 0,
+    "phase1_metadata_check": {
+      "metadata_actual_row_count": 14957,
+      "row_count_matches_metadata": true,
+      "metadata_columns_match": true,
+      "extraction_timestamp_utc": "2026-10-28T16:16:43Z",
+      "source_url": "https://earthquake.usgs.gov/fdsnws/event/1",
+      "filters": {
+        "starttime": "2024-01-01T00:00:00Z",
+        "endtime": "2025-12-31T23:59:59.999Z",
+        "date_range_utc": {
+          "from_inclusive": "2024-01-01",
+          "through_inclusive": "2025-12-31"
+        },
+        "minmagnitude": 4.5,
+        "orderby": "time-asc",
+        "format": "csv",
+        "geographic_scope": "Global: no latitude or longitude bounds supplied; the API default scope is latitude -90 to 90 and longitude -180 to 180."
+      }
+    },
+    "date_range_utc": {
+      "parsed_count": 14957,
+      "missing_count": 0,
+      "parsing_failure_count": 0,
+      "minimum_utc": "2024-01-01T00:37:09.096000Z",
+      "maximum_utc": "2025-12-31T23:04:28.213000Z"
+    },
+    "magnitude_range": {
+      "valid_count": 14957,
+      "missing_count": 0,
+      "invalid_nonblank_count": 0,
+      "minimum": 4.5,
+      "maximum": 8.8
+    },
+    "extraction_filter_check": {
+      "expected_start_utc": "2024-01-01T00:00:00Z",
+      "expected_end_utc": "2025-12-31T23:59:59.999Z",
+      "minimum_magnitude": 4.5,
+      "violations": {
+        "timestamp_missing_or_invalid": 0,
+        "timestamp_before_start": 0,
+        "timestamp_after_end": 0,
+        "magnitude_missing_or_invalid": 0,
+        "magnitude_below_threshold": 0
+      },
+      "all_rows_satisfy_stated_filters": true
+    },
+    "invalid_coordinates": 0,
+    "invalid_depth_bounds": 0,
+    "suspicious_but_retained": {
+      "deep_events_over_300_km": {
+        "count": 600,
+        "sample_event_ids": [
+          "us6000m0w6",
+          "us6000m0wc",
+          "us6000m0x8",
+          "us6000m1kd",
+          "us6000m1mb",
+          "us6000m1sh",
+          "us6000m1vd",
+          "us6000m1vr",
+          "us6000m21v",
+          "us6000m2w6",
+          "us6000m35e",
+          "us6000m37d",
+          "us6000m3d1",
+          "us6000m3fa",
+          "us6000m3kc",
+          "us6000m3ld",
+          "us6000m3le",
+          "us6000m3lk",
+          "us6000m3wz",
+          "us6000m4c1"
+        ],
+        "interpretation": "Unusual deep events. Values through 700 km are physically plausible and retained."
+      },
+      "magnitude_7_or_greater": {
+        "count": 26,
+        "sample_event_ids": [
+          "us6000m0xl",
+          "us7000lsze",
+          "us7000m9g4",
+          "us6000n8tq",
+          "us7000myfa",
+          "us7000n05d",
+          "us6000nith",
+          "us7000n7n8",
+          "nc75095651",
+          "us7000nzf3",
+          "us6000pi9w",
+          "us7000pcdl",
+          "us7000pn9s",
+          "us7000pntq",
+          "us7000pwkn",
+          "us7000qd1y",
+          "us7000qdyl",
+          "us6000qvsf",
+          "us6000qw60",
+          "us6000r2xq"
+        ],
+        "interpretation": "Large but valid earthquakes; not data errors."
+      },
+      "non_earthquake_event_types": {
+        "count": 2,
+        "sample_event_ids": [
+          {
+            "id": "us6000qu4q",
+            "type": "landslide"
+          },
+          {
+            "id": "ak025a7d7cil",
+            "type": "landslide"
+          }
+        ],
+        "interpretation": "Catalog event types other than 'earthquake'; inspect the type before excluding them."
+      }
+    }
+  },
+  "cleaning": {
+    "input_row_count": 14957,
+    "output_row_count": 14957,
+    "excluded_row_count": 0,
+    "cleaning_rule_affected_rows": {
+      "below_extraction_magnitude_threshold": 0,
+      "duplicate_complete_row": 0,
+      "duplicate_event_id": 0,
+      "invalid_depth_bounds": 0,
+      "invalid_latitude": 0,
+      "invalid_longitude": 0,
+      "invalid_numeric_depth": 0,
+      "invalid_numeric_depthError": 0,
+      "invalid_numeric_dmin": 0,
+      "invalid_numeric_gap": 0,
+      "invalid_numeric_horizontalError": 0,
+      "invalid_numeric_latitude": 0,
+      "invalid_numeric_longitude": 0,
+      "invalid_numeric_mag": 0,
+      "invalid_numeric_magError": 0,
+      "invalid_numeric_magNst": 0,
+      "invalid_numeric_nst": 0,
+      "invalid_numeric_rms": 0,
+      "invalid_time": 0,
+      "invalid_timestamp_updated": 0,
+      "missing_required_depth": 0,
+      "missing_required_id": 0,
+      "missing_required_latitude": 0,
+      "missing_required_longitude": 0,
+      "missing_required_mag": 0,
+      "missing_required_time": 0,
+      "outside_extraction_date_range": 0
+    },
+    "cleaning_rule_details": {
+      "below_extraction_magnitude_threshold": {
+        "action": "Exclude record",
+        "reason": "Magnitude is below the Phase 1 minimum magnitude filter.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "duplicate_complete_row": {
+        "action": "Exclude duplicate row",
+        "reason": "The complete source row is an exact repeat.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "duplicate_event_id": {
+        "action": "Exclude later duplicate",
+        "reason": "Keep the first source row for each event ID.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_depth_bounds": {
+        "action": "Exclude record",
+        "reason": "Depth is outside the project validity interval 0-700 km.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_latitude": {
+        "action": "Exclude record",
+        "reason": "`latitude` is outside valid global coordinate bounds.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_longitude": {
+        "action": "Exclude record",
+        "reason": "`longitude` is outside valid global coordinate bounds.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_numeric_depth": {
+        "action": "Exclude record",
+        "reason": "Nonblank `depth` is not a finite number.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_numeric_depthError": {
+        "action": "Retain and mark Review",
+        "reason": "Optional `depthError` is not a finite number; preserve its source value.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_numeric_dmin": {
+        "action": "Retain and mark Review",
+        "reason": "Optional `dmin` is not a finite number; preserve its source value.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_numeric_gap": {
+        "action": "Retain and mark Review",
+        "reason": "Optional `gap` is not a finite number; preserve its source value.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_numeric_horizontalError": {
+        "action": "Retain and mark Review",
+        "reason": "Optional `horizontalError` is not a finite number; preserve its source value.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_numeric_latitude": {
+        "action": "Exclude record",
+        "reason": "Nonblank `latitude` is not a finite number.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_numeric_longitude": {
+        "action": "Exclude record",
+        "reason": "Nonblank `longitude` is not a finite number.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_numeric_mag": {
+        "action": "Exclude record",
+        "reason": "Nonblank `mag` is not a finite number.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_numeric_magError": {
+        "action": "Retain and mark Review",
+        "reason": "Optional `magError` is not a finite number; preserve its source value.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_numeric_magNst": {
+        "action": "Retain and mark Review",
+        "reason": "Optional `magNst` is not a finite number; preserve its source value.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_numeric_nst": {
+        "action": "Retain and mark Review",
+        "reason": "Optional `nst` is not a finite number; preserve its source value.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_numeric_rms": {
+        "action": "Retain and mark Review",
+        "reason": "Optional `rms` is not a finite number; preserve its source value.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_time": {
+        "action": "Exclude record",
+        "reason": "The required event origin timestamp cannot be parsed.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "invalid_timestamp_updated": {
+        "action": "Retain and mark Review",
+        "reason": "Optional `updated` timestamp cannot be parsed.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_optional_value:depthError": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `depthError` is absent.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_optional_value:dmin": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `dmin` is absent.",
+        "affected_records": 57,
+        "affected_percentage": 0.3811
+      },
+      "missing_optional_value:gap": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `gap` is absent.",
+        "affected_records": 57,
+        "affected_percentage": 0.3811
+      },
+      "missing_optional_value:horizontalError": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `horizontalError` is absent.",
+        "affected_records": 57,
+        "affected_percentage": 0.3811
+      },
+      "missing_optional_value:locationSource": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `locationSource` is absent.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_optional_value:magError": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `magError` is absent.",
+        "affected_records": 78,
+        "affected_percentage": 0.5215
+      },
+      "missing_optional_value:magNst": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `magNst` is absent.",
+        "affected_records": 58,
+        "affected_percentage": 0.3878
+      },
+      "missing_optional_value:magSource": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `magSource` is absent.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_optional_value:magType": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `magType` is absent.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_optional_value:net": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `net` is absent.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_optional_value:nst": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `nst` is absent.",
+        "affected_records": 54,
+        "affected_percentage": 0.361
+      },
+      "missing_optional_value:place": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `place` is absent.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_optional_value:rms": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `rms` is absent.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_optional_value:status": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `status` is absent.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_optional_value:type": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `type` is absent.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_optional_value:updated": {
+        "action": "Retain blank; do not impute",
+        "reason": "Optional source field `updated` is absent.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_required_depth": {
+        "action": "Exclude record",
+        "reason": "Required field `depth` is blank.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_required_id": {
+        "action": "Exclude record",
+        "reason": "Required field `id` is blank.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_required_latitude": {
+        "action": "Exclude record",
+        "reason": "Required field `latitude` is blank.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_required_longitude": {
+        "action": "Exclude record",
+        "reason": "Required field `longitude` is blank.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_required_mag": {
+        "action": "Exclude record",
+        "reason": "Required field `mag` is blank.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "missing_required_time": {
+        "action": "Exclude record",
+        "reason": "Required field `time` is blank.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      },
+      "outside_extraction_date_range": {
+        "action": "Exclude record",
+        "reason": "Event origin time is outside the Phase 1 extraction date range.",
+        "affected_records": 0,
+        "affected_percentage": 0.0
+      }
+    },
+    "optional_missing_values_retained_without_imputation": {
+      "magType": 0,
+      "nst": 54,
+      "gap": 57,
+      "dmin": 57,
+      "rms": 0,
+      "net": 0,
+      "updated": 0,
+      "place": 0,
+      "type": 0,
+      "horizontalError": 57,
+      "depthError": 0,
+      "magError": 78,
+      "magNst": 58,
+      "status": 0,
+      "locationSource": 0,
+      "magSource": 0
+    },
+    "quality_band_counts": {
+      "Good": 14876,
+      "Incomplete": 81
+    },
+    "derived_columns": [
+      "Year",
+      "Month",
+      "Hour",
+      "DepthBand",
+      "MagnitudeBand",
+      "RegionGroup",
+      "IsShallow",
+      "IsStrongEvent",
+      "IsSignificantEvent",
+      "DayNightBand",
+      "QualityBand"
+    ]
+  },
+  "derived_attribute_distributions": {
+    "Year": [
+      {
+        "value": "2024",
+        "count": 6397,
+        "percentage": 42.7693
+      },
+      {
+        "value": "2025",
+        "count": 8560,
+        "percentage": 57.2307
+      }
+    ],
+    "Month": [
+      {
+        "value": "1",
+        "count": 1278,
+        "percentage": 8.5445
+      },
+      {
+        "value": "2",
+        "count": 1079,
+        "percentage": 7.214
+      },
+      {
+        "value": "3",
+        "count": 1048,
+        "percentage": 7.0068
+      },
+      {
+        "value": "4",
+        "count": 1305,
+        "percentage": 8.725
+      },
+      {
+        "value": "5",
+        "count": 1141,
+        "percentage": 7.6285
+      },
+      {
+        "value": "6",
+        "count": 1060,
+        "percentage": 7.087
+      },
+      {
+        "value": "7",
+        "count": 1796,
+        "percentage": 12.0078
+      },
+      {
+        "value": "8",
+        "count": 1434,
+        "percentage": 9.5875
+      },
+      {
+        "value": "9",
+        "count": 1282,
+        "percentage": 8.5712
+      },
+      {
+        "value": "10",
+        "count": 1278,
+        "percentage": 8.5445
+      },
+      {
+        "value": "11",
+        "count": 1109,
+        "percentage": 7.4146
+      },
+      {
+        "value": "12",
+        "count": 1147,
+        "percentage": 7.6687
+      }
+    ],
+    "Hour": [
+      {
+        "value": "0",
+        "count": 645,
+        "percentage": 4.3124
+      },
+      {
+        "value": "1",
+        "count": 681,
+        "percentage": 4.5531
+      },
+      {
+        "value": "2",
+        "count": 619,
+        "percentage": 4.1385
+      },
+      {
+        "value": "3",
+        "count": 643,
+        "percentage": 4.299
+      },
+      {
+        "value": "4",
+        "count": 640,
+        "percentage": 4.2789
+      },
+      {
+        "value": "5",
+        "count": 680,
+        "percentage": 4.5464
+      },
+      {
+        "value": "6",
+        "count": 524,
+        "percentage": 3.5034
+      },
+      {
+        "value": "7",
+        "count": 649,
+        "percentage": 4.3391
+      },
+      {
+        "value": "8",
+        "count": 647,
+        "percentage": 4.3257
+      },
+      {
+        "value": "9",
+        "count": 686,
+        "percentage": 4.5865
+      },
+      {
+        "value": "10",
+        "count": 595,
+        "percentage": 3.9781
+      },
+      {
+        "value": "11",
+        "count": 626,
+        "percentage": 4.1853
+      },
+      {
+        "value": "12",
+        "count": 565,
+        "percentage": 3.7775
+      },
+      {
+        "value": "13",
+        "count": 613,
+        "percentage": 4.0984
+      },
+      {
+        "value": "14",
+        "count": 643,
+        "percentage": 4.299
+      },
+      {
+        "value": "15",
+        "count": 609,
+        "percentage": 4.0717
+      },
+      {
+        "value": "16",
+        "count": 625,
+        "percentage": 4.1786
+      },
+      {
+        "value": "17",
+        "count": 630,
+        "percentage": 4.2121
+      },
+      {
+        "value": "18",
+        "count": 598,
+        "percentage": 3.9981
+      },
+      {
+        "value": "19",
+        "count": 598,
+        "percentage": 3.9981
+      },
+      {
+        "value": "20",
+        "count": 616,
+        "percentage": 4.1185
+      },
+      {
+        "value": "21",
+        "count": 588,
+        "percentage": 3.9313
+      },
+      {
+        "value": "22",
+        "count": 619,
+        "percentage": 4.1385
+      },
+      {
+        "value": "23",
+        "count": 618,
+        "percentage": 4.1318
+      }
+    ],
+    "DepthBand": [
+      {
+        "value": "Deep (>300 km)",
+        "count": 600,
+        "percentage": 4.0115
+      },
+      {
+        "value": "Intermediate (70-300 km)",
+        "count": 2568,
+        "percentage": 17.1692
+      },
+      {
+        "value": "Shallow (<70 km)",
+        "count": 11789,
+        "percentage": 78.8193
+      }
+    ],
+    "MagnitudeBand": [
+      {
+        "value": "Great (>=8.0)",
+        "count": 1,
+        "percentage": 0.0067
+      },
+      {
+        "value": "Light (4.5-<5.0)",
+        "count": 11320,
+        "percentage": 75.6836
+      },
+      {
+        "value": "Major (7.0-<8.0)",
+        "count": 25,
+        "percentage": 0.1671
+      },
+      {
+        "value": "Moderate (5.0-<6.0)",
+        "count": 3393,
+        "percentage": 22.685
+      },
+      {
+        "value": "Strong (6.0-<7.0)",
+        "count": 218,
+        "percentage": 1.4575
+      }
+    ],
+    "RegionGroup": [
+      {
+        "value": "Antarctic/Southern Ocean",
+        "count": 188,
+        "percentage": 1.2569
+      },
+      {
+        "value": "Arctic",
+        "count": 151,
+        "percentage": 1.0096
+      },
+      {
+        "value": "Eastern Hemisphere",
+        "count": 9985,
+        "percentage": 66.758
+      },
+      {
+        "value": "Western Hemisphere",
+        "count": 4633,
+        "percentage": 30.9755
+      }
+    ],
+    "IsShallow": [
+      {
+        "value": "false",
+        "count": 3168,
+        "percentage": 21.1807
+      },
+      {
+        "value": "true",
+        "count": 11789,
+        "percentage": 78.8193
+      }
+    ],
+    "IsStrongEvent": [
+      {
+        "value": "false",
+        "count": 14713,
+        "percentage": 98.3687
+      },
+      {
+        "value": "true",
+        "count": 244,
+        "percentage": 1.6313
+      }
+    ],
+    "IsSignificantEvent": [
+      {
+        "value": "false",
+        "count": 14931,
+        "percentage": 99.8262
+      },
+      {
+        "value": "true",
+        "count": 26,
+        "percentage": 0.1738
+      }
+    ],
+    "DayNightBand": [
+      {
+        "value": "Day (06:00-17:59 UTC)",
+        "count": 7412,
+        "percentage": 49.5554
+      },
+      {
+        "value": "Night (18:00-05:59 UTC)",
+        "count": 7545,
+        "percentage": 50.4446
+      }
+    ],
+    "QualityBand": [
+      {
+        "value": "Good",
+        "count": 14876,
+        "percentage": 99.4584
+      },
+      {
+        "value": "Incomplete",
+        "count": 81,
+        "percentage": 0.5416
+      }
+    ]
+  },
+  "assumptions": {
+    "DepthBand": {
+      "shallow": "depth < 70 km",
+      "intermediate": "70 km <= depth <= 300 km",
+      "deep": "depth > 300 km",
+      "is_shallow": "depth < 70 km",
+      "project_assumption": "Conventional broad depth grouping; used here as a documented project classification, not a USGS-provided field."
+    },
+    "MagnitudeBand": {
+      "Light": "4.5 <= magnitude < 5.0",
+      "Moderate": "5.0 <= magnitude < 6.0",
+      "Strong": "6.0 <= magnitude < 7.0",
+      "Major": "7.0 <= magnitude < 8.0",
+      "Great": "magnitude >= 8.0",
+      "project_assumption": "Magnitude class boundaries are project groupings."
+    },
+    "IsStrongEvent": {
+      "threshold": "magnitude >= 6.0",
+      "project_assumption": "Chosen for this project; not a USGS flag."
+    },
+    "IsSignificantEvent": {
+      "threshold": "magnitude >= 7.0",
+      "project_assumption": "Magnitude-only proxy selected for this project. It is not the USGS significance score and does not encode impact or felt reports."
+    },
+    "DayNightBand": {
+      "day": "06:00 <= UTC hour < 18:00",
+      "night": "18:00 <= UTC hour < 06:00",
+      "project_assumption": "UTC is used consistently because a local-time-zone conversion is not defined by the project requirements."
+    },
+    "RegionGroup": {
+      "rules": "latitude >= 60: Arctic; latitude <= -60: Antarctic/Southern Ocean; otherwise longitude < 0: Western Hemisphere; otherwise Eastern Hemisphere.",
+      "project_assumption": "Coarse coordinate-based groups for descriptive EDA only; not continents, tectonic plates, or authoritative geographic regions."
+    },
+    "TsunamiFlag": {
+      "source_column_available": false,
+      "decision": "The Phase 1 CSV has no tsunami field, so no tsunami flag is invented or added."
+    },
+    "QualityBand": {
+      "Good": "No missing source fields or optional-field parsing issues.",
+      "Incomplete": "At least one source field is missing; missing optional values are retained and not imputed.",
+      "Review": "An invalid nonblank optional numeric/timestamp value is retained."
+    },
+    "cleaning": {
+      "required_fields": [
+        "depth",
+        "id",
+        "latitude",
+        "longitude",
+        "mag",
+        "time"
+      ],
+      "valid_coordinate_bounds": {
+        "latitude": "-90 <= latitude <= 90 degrees",
+        "longitude": "-180 <= longitude <= 180 degrees"
+      },
+      "depth_bounds": "0 <= depth <= 700.0 km",
+      "duplicate_policy": "Keep the first original row for an event ID and exclude later rows with that ID; exact duplicate rows are reported separately.",
+      "missing_optional_values": "Keep blanks as blanks; no imputation is performed.",
+      "unusual_valid_events": "Magnitude >= 7, depth > 300 km through 700 km, and non-earthquake catalog types are reported but retained unless another validity rule fails."
+    }
+  },
+  "charts": [
+    "C:\\Users\\Nachiket\\OneDrive\\Desktop\\Earthquake-Analytics\\reports\\figures\\magnitude_distribution.svg",
+    "C:\\Users\\Nachiket\\OneDrive\\Desktop\\Earthquake-Analytics\\reports\\figures\\events_over_time.svg",
+    "C:\\Users\\Nachiket\\OneDrive\\Desktop\\Earthquake-Analytics\\reports\\figures\\depth_distribution.svg",
+    "C:\\Users\\Nachiket\\OneDrive\\Desktop\\Earthquake-Analytics\\reports\\figures\\global_epicenter_pattern.svg"
+  ],
+  "limitations": [
+    "USGS catalog contents can be revised after extraction.",
+    "CSV values are text; inferred types are based on parseability and field semantics.",
+    "RegionGroup and event significance are project-defined, not USGS classifications.",
+    "No tsunami field is present in the Phase 1 CSV.",
+    "Charts and summaries are descriptive and do not establish causal or predictive findings."
+  ]
+}
