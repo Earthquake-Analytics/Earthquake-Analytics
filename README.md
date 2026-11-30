@@ -251,3 +251,116 @@ New-Item -ItemType Directory -Force reports\olap_exports | Out-Null
    the Power BI refresh time and checklist outcome. Power BI Desktop use,
    connector behavior, and the final dashboard remain manual and unverified
    by this repository task.
+
+## Docker: PostgreSQL batch warehouse
+
+### Prerequisites
+
+- Docker Desktop installed and running.
+- Docker Compose v2 available (`docker compose version`).
+- The cleaned dataset at `data/processed/usgs_earthquakes_cleaned.csv`.
+- The project SQL scripts and Docker batch-loader files.
+
+### Configuration
+
+The Docker Compose setup starts two services:
+
+- `postgres-dw`: PostgreSQL 18 database.
+- `batch-loader`: one-off container that creates the warehouse, loads data, validates results, and exports OLAP summaries.
+
+The Docker database uses host port `5434`, leaving a native PostgreSQL installation on port `5432` unaffected.
+
+The database volume is named `earthquake_pg_dw_data`. It preserves database files when containers are stopped or recreated.
+
+Keep credentials in the local `.env` file. Never commit `.env` or real passwords to GitHub.
+
+### Start the Docker database
+
+Run from the project root:
+
+```powershell
+docker compose config --quiet
+docker compose up -d postgres-dw
+docker compose ps
+```
+
+Wait until `postgres-dw` reports `Up (healthy)`.
+
+### Run the batch ETL pipeline
+
+```powershell
+docker compose run --rm batch-loader
+```
+
+The loader performs these stages:
+
+1. Waits for PostgreSQL readiness and checks the target database.
+2. Creates schemas, audit tables, staging tables, dimensions, facts, constraints, and indexes.
+3. Verifies the cleaned CSV and its SHA-256 checksum.
+4. Creates an audit batch and loads CSV records into staging.
+5. Loads dimensions and fact tables.
+6. Runs warehouse reconciliation checks.
+7. Exports OLAP datasets and compares them with the existing reference exports.
+
+A successful run ends with:
+
+`=== Batch Loader & Validation Completed Successfully ===`
+
+The loader log is saved under `logs/batch-loader/`.
+
+### Verify the warehouse
+
+Check the main row counts:
+
+```powershell
+docker compose exec -T postgres-dw psql -X -P pager=off -U postgres -d earthquake_analytics_test -c "SELECT 'fact_seismic_event' AS table_name, COUNT(*) AS row_count FROM earthquake_dw.fact_seismic_event UNION ALL SELECT 'fact_region_daily_seismicity', COUNT(*) FROM earthquake_dw.fact_region_daily_seismicity UNION ALL SELECT 'stg_usgs_event', COUNT(*) FROM earthquake_stage.stg_usgs_event;"
+```
+
+For the verified project snapshot, expected counts are:
+
+- Event fact: 14,957 rows.
+- Region-daily fact: 1,709 rows.
+- Staging table: 14,957 rows.
+
+Check ETL audit history:
+
+```powershell
+docker compose exec -T postgres-dw psql -X -P pager=off -U postgres -d earthquake_analytics_test -c "SELECT batch_id, source_file, expected_row_count, staged_row_count, inserted_event_count, updated_event_count, status, started_at, completed_at, error_message FROM earthquake_dw.etl_batch_audit ORDER BY batch_id DESC LIMIT 5;"
+```
+
+A successfully completed batch should have status `succeeded`.
+
+### Connect to the Docker database
+
+Use these settings in a PostgreSQL client:
+
+- Host: `localhost`
+- Port: `5434`
+- Database: `earthquake_analytics_test`
+- Username: `postgres`
+- Password: the local `PGPASSWORD` value in `.env`
+
+The existing native PostgreSQL database remains on port `5432`. Use the appropriate connection for each environment.
+
+### Stop and restart
+
+Stop the Docker services without deleting their persistent data:
+
+```powershell
+docker compose stop
+```
+
+Restart the PostgreSQL service:
+
+```powershell
+docker compose up -d postgres-dw
+docker compose ps
+```
+
+To run the batch loader again:
+
+```powershell
+docker compose run --rm batch-loader
+```
+
+**Important:** Do not use `docker compose down -v` for routine stopping or cleanup. The `-v` option removes named volumes and can delete the Docker warehouse data.
