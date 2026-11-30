@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import streamlit as st
 
-from dashboard.components.chrome import page_header
+from dashboard.components.chrome import page_header, section_heading
 from dashboard.utils.data import load_page_report
 
 
@@ -166,49 +166,62 @@ FAQS = [
 
 def render() -> None:
     page_header(
-        "Project Explanation and Viva",
+        "Project Explanation & Viva",
         "A presentation-ready walkthrough grounded in the existing source, "
         "warehouse reports, and recorded model results.",
+        eyebrow="Technical Defense & Q&A",
     )
 
-    with st.expander("Project walkthrough: 15 topics", expanded=True):
-        for title, explanation in TOPICS:
-            st.markdown(f"**{title}**")
-            st.write(explanation)
+    tab_walkthrough, tab_faq = st.tabs(
+        ["15-Topic Walkthrough", "Viva Questions & Quick Reference"]
+    )
 
-    st.subheader("Frequently asked viva questions")
-    for question, answer in FAQS:
-        with st.expander(question):
-            st.write(answer)
+    with tab_walkthrough:
+        col_left, col_right = st.columns(2, gap="large")
+        midpoint = (len(TOPICS) + 1) // 2
+        for column, subset in [(col_left, TOPICS[:midpoint]), (col_right, TOPICS[midpoint:])]:
+            with column:
+                for title, explanation in subset:
+                    with st.container(border=True):
+                        st.markdown(f'<p class="ea-card-title">{title}</p>', unsafe_allow_html=True)
+                        st.write(explanation)
 
-    regression = load_page_report("regression_analysis.json")
-    tree = load_page_report("decision_tree/decision_tree_metrics.json")
-    if regression and tree:
-        st.subheader("Quick results reference")
-        best_regression = min(regression["models"], key=lambda item: item["rmse"])
-        evaluation = tree["evaluation"]
-        st.dataframe(
-            [
-                {
-                    "Analysis": "Regression",
-                    "Recorded result": (
-                        f"{best_regression['name']}: RMSE {best_regression['rmse']:.4f}, "
-                        f"R² {best_regression['r2']:.4f} (2025 holdout)"
-                    ),
-                },
-                {
-                    "Analysis": "Decision tree",
-                    "Recorded result": (
-                        f"Accuracy {evaluation['accuracy']:.4f}, "
-                        f"macro F1 {evaluation['macro_f1']:.4f} "
-                        "(stratified holdout)"
-                    ),
-                },
-            ],
-            hide_index=True,
-            use_container_width=True,
-        )
+    with tab_faq:
+        section_heading("Frequently Asked Viva Questions")
+        for question, answer in FAQS:
+            with st.expander(question):
+                st.write(answer)
 
+        regression = load_page_report("regression_analysis.json")
+        tree = load_page_report("decision_tree/decision_tree_metrics.json")
+        if regression and tree:
+            st.write("")
+            section_heading("Quick Results Reference")
+            best_regression = min(regression["models"], key=lambda item: item["rmse"])
+            evaluation = tree["evaluation"]
+            st.dataframe(
+                [
+                    {
+                        "Analysis": "Regression",
+                        "Recorded result": (
+                            f"{best_regression['name']}: RMSE {best_regression['rmse']:.4f}, "
+                            f"R² {best_regression['r2']:.4f} (2025 holdout)"
+                        ),
+                    },
+                    {
+                        "Analysis": "Decision tree",
+                        "Recorded result": (
+                            f"Accuracy {evaluation['accuracy']:.4f}, "
+                            f"macro F1 {evaluation['macro_f1']:.4f} "
+                            "(stratified holdout)"
+                        ),
+                    },
+                ],
+                hide_index=True,
+                width="stretch",
+            )
+
+    st.write("")
     st.warning(
         "Avoid claiming that these retrospective catalog analyses predict "
         "future earthquakes. State clearly that the distributed and streaming "
