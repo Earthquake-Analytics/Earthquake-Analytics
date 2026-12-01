@@ -6,6 +6,20 @@ networks:
 volumes:
   pg_dw_data:
     name: earthquake_pg_dw_data
+  spark_lakehouse_data:
+    name: earthquake_spark_lakehouse_data
+  spark_ivy_data:
+    name: earthquake_spark_ivy_data
+  kafka_data:
+    name: earthquake_kafka_data
+  producer_state:
+    name: earthquake_usgs_producer_state
+  streaming_pg_data:
+    name: earthquake_pg_streaming_data
+  stream_checkpoint_data:
+    name: earthquake_stream_checkpoint_data
+  stream_dlq_data:
+    name: earthquake_stream_dlq_data
 
 services:
   postgres-dw:
@@ -17,7 +31,7 @@ services:
     environment:
       POSTGRES_DB: ${PGDATABASE:-earthquake_analytics_test}
       POSTGRES_USER: ${PGUSER:-postgres}
-      POSTGRES_PASSWORD: ${PGPASSWORD:-earthquake_dw_local}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Set PGPASSWORD in .env}
       TZ: UTC
       PGTZ: UTC
     volumes:
@@ -33,6 +47,7 @@ services:
       - earthquake_net
 
   batch-loader:
+    profiles: [ "batch" ]
     image: postgres:18
     container_name: earthquake-batch-loader
     restart: "no"
@@ -45,7 +60,7 @@ services:
       PGPORT: "5432"
       PGDATABASE: ${PGDATABASE:-earthquake_analytics_test}
       PGUSER: ${PGUSER:-postgres}
-      PGPASSWORD: ${PGPASSWORD:-earthquake_dw_local}
+      PGPASSWORD: ${PGPASSWORD:?Set PGPASSWORD in .env}
     volumes:
       - ./sql:/workspace/sql:ro
       - ./data:/workspace/data:ro
@@ -54,5 +69,258 @@ services:
       - ./logs/batch-loader:/logs
     entrypoint: [ "bash", "/docker/batch-loader/run_batch_load.sh" ]
     mem_limit: 256m
+    networks:
+      - earthquake_net
+
+  spark-master:
+    profiles: [ "distributed", "streaming" ]
+    image: earthquake-analytics-spark:3.5.10
+    build:
+      context: .
+      dockerfile: docker/spark/Dockerfile
+    container_name: earthquake-spark-master
+    restart: unless-stopped
+    entrypoint: [ "/opt/spark/bin/spark-class" ]
+    command:
+      - org.apache.spark.deploy.master.Master
+      - --host
+      - spark-master
+      - --webui-port
+      - "8080"
+    ports:
+      - "127.0.0.1:8085:8080"
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=2)"
+      interval: 10s
+      timeout: 4s
+      retries: 12
+      start_period: 15s
+    mem_limit: 384m
+    networks:
+      - earthquake_net
+
+  spark-worker:
+    profiles: [ "distributed", "streaming" ]
+    image: earthquake-analytics-spark:3.5.10
+    container_name: earthquake-spark-worker
+    restart: unless-stopped
+    entrypoint: [ "/opt/spark/bin/spark-class" ]
+    command:
+      - org.apache.spark.deploy.worker.Worker
+      - spark://spark-master:7077
+      - --cores
+      - "2"
+      - --memory
+      - 768m
+      - --webui-port
+      - "8081"
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    volumes:
+      - ./data/processed:/data/processed:ro
+      - ./reports/olap_exports:/data/olap_exports:ro
+      - spark_lakehouse_data:/lake
+      - stream_dlq_data:/opt/spark/dlq
+    ports:
+      - "127.0.0.1:8086:8081"
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/', timeout=2)"
+      interval: 10s
+      timeout: 4s
+      retries: 12
+      start_period: 15s
+    mem_limit: 1g
+    networks:
+      - earthquake_net
+
+  spark-batch:
+    profiles: [ "distributed" ]
+    image: earthquake-analytics-spark:3.5.10
+    entrypoint: [ "/opt/spark/bin/spark-submit" ]
+    command:
+      - --master
+      - spark://spark-master:7077
+      - --deploy-mode
+      - client
+      - --driver-memory
+      - 512m
+      - --executor-memory
+      - 512m
+      - --conf
+      - spark.driver.host=spark-batch
+      - --conf
+      - spark.driver.bindAddress=0.0.0.0
+      - --conf
+      - spark.driver.port=39001
+      - --conf
+      - spark.blockManager.port=39002
+      - --conf
+      - spark.executor.cores=2
+      - --conf
+      - spark.sql.shuffle.partitions=4
+      - /opt/project/distributed/batch_job.py
+    depends_on:
+      spark-master:
+        condition: service_healthy
+      spark-worker:
+        condition: service_healthy
+    volumes:
+      - ./data/processed:/data/processed:ro
+      - ./reports/olap_exports:/data/olap_exports:ro
+      - spark_lakehouse_data:/lake
+    mem_limit: 1g
+    networks:
+      - earthquake_net
+
+  kafka:
+    profiles: [ "streaming" ]
+    image: apache/kafka:4.4.0
+    container_name: earthquake-kafka
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+      KAFKA_CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1
+      interval: 10s
+      timeout: 8s
+      retries: 12
+      start_period: 20s
+    mem_limit: 768m
+    networks:
+      - earthquake_net
+
+  postgres-streaming:
+    profiles: [ "streaming" ]
+    image: postgres:18
+    container_name: earthquake-postgres-streaming
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${STREAM_PGDATABASE:-earthquake_stream}
+      POSTGRES_USER: ${STREAM_PGUSER:-streaming_writer}
+      POSTGRES_PASSWORD: ${STREAM_PGPASSWORD:-${PGPASSWORD:?Set PGPASSWORD in .env}}
+      TZ: UTC
+      PGTZ: UTC
+    volumes:
+      - streaming_pg_data:/var/lib/postgresql
+      - ./docker/streaming/postgres/01_init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    mem_limit: 384m
+    networks:
+      - earthquake_net
+
+  usgs-producer:
+    profiles: [ "streaming" ]
+    build:
+      context: .
+      dockerfile: docker/streaming/Dockerfile
+    image: earthquake-analytics-usgs-producer:local
+    container_name: earthquake-usgs-producer
+    restart: unless-stopped
+    command: [ "--mode", "${USGS_PRODUCER_MODE:-live}" ]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      KAFKA_TOPIC: usgs.earthquakes.raw
+      USGS_FEED_URL: ${USGS_FEED_URL:-https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson}
+      USGS_POLL_INTERVAL_SECONDS: ${USGS_POLL_INTERVAL_SECONDS:-60}
+      PRODUCER_STATE_PATH: /state/producer.sqlite3
+    volumes:
+      - producer_state:/state
+    depends_on:
+      kafka:
+        condition: service_healthy
+    mem_limit: 192m
+    networks:
+      - earthquake_net
+
+  spark-streaming:
+    profiles: [ "streaming" ]
+    image: earthquake-analytics-spark:3.5.10
+    entrypoint: [ "/opt/spark/bin/spark-submit" ]
+    command:
+      - --master
+      - spark://spark-master:7077
+      - --deploy-mode
+      - client
+      - --packages
+      - org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.10,org.postgresql:postgresql:42.7.7
+      - --driver-memory
+      - 512m
+      - --executor-memory
+      - 512m
+      - --conf
+      - spark.driver.host=spark-streaming
+      - --conf
+      - spark.driver.bindAddress=0.0.0.0
+      - --conf
+      - spark.driver.port=39011
+      - --conf
+      - spark.blockManager.port=39012
+      - --conf
+      - spark.executor.cores=2
+      - --conf
+      - spark.sql.shuffle.partitions=4
+      - --conf
+      - spark.jars.ivy=/home/spark/.ivy2
+      - /opt/project/streaming/spark_consumer.py
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      KAFKA_TOPIC: usgs.earthquakes.raw
+      STREAM_CHECKPOINT_PATH: /opt/spark/checkpoints
+      STREAM_DLQ_PATH: /opt/spark/dlq
+      PGHOST: postgres-streaming
+      PGPORT: "5432"
+      PGDATABASE: ${STREAM_PGDATABASE:-earthquake_stream}
+      PGUSER: ${STREAM_PGUSER:-streaming_writer}
+      PGPASSWORD: ${STREAM_PGPASSWORD:-${PGPASSWORD:?Set PGPASSWORD in .env}}
+    volumes:
+      - spark_ivy_data:/home/spark/.ivy2
+      - stream_checkpoint_data:/opt/spark/checkpoints
+      - stream_dlq_data:/opt/spark/dlq
+    depends_on:
+      spark-master:
+        condition: service_healthy
+      spark-worker:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      postgres-streaming:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 1g
     networks:
       - earthquake_net

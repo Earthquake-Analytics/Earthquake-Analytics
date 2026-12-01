@@ -8,6 +8,16 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .ipynb_checkpoints/
+data/
+dashboard/
+diagrams/
+docs/
+logs/
+models/
+notebooks/
+reports/
+sql/
+src/
 
 # Secrets and local environment overrides
 .env

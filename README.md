@@ -158,10 +158,12 @@ The architecture comparison, measured PostgreSQL snapshot evidence,
 recommendation, and remaining distributed/streaming expansion options are in
 [docs/architecture_evaluation.md](docs/architecture_evaluation.md). It
 includes the [current batch](diagrams/part_j_batch_architecture.svg),
-[proposed distributed](diagrams/part_j_distributed_architecture.svg), and
-[proposed streaming](diagrams/part_j_streaming_architecture.svg) diagrams.
-Only the batch warehouse is implemented; distributed and streaming designs
-are proposals, not tested components.
+[local distributed prototype](diagrams/part_j_distributed_architecture.svg),
+and [local streaming prototype](diagrams/part_j_streaming_architecture.svg)
+diagrams.
+The current-state audit, Docker profile architecture, and verified status of
+the distributed and streaming demonstrations are recorded in
+[reports/docker_warehouse_current_state_audit.md](reports/docker_warehouse_current_state_audit.md).
 
 ## Phase 3: PostgreSQL batch warehouse
 
@@ -197,8 +199,8 @@ The concise desktop build and reconciliation steps are in
 A separate local Streamlit dashboard presents the existing project data,
 warehouse designs, implemented mining/regression results, saved decision-tree
 model, and EDA. It does not connect to PostgreSQL or expose a database/OLAP
-page. It does not replace the Power BI work or implement the proposed
-distributed/streaming stacks.
+page. It does not replace the Power BI work or provide a live view of the
+separate Docker distributed/streaming prototypes.
 Review the initial-state
 [dashboard implementation audit](reports/dashboard_implementation_audit.md)
 and [dashboard setup guide](docs/PROJECT_DEMONSTRATION_DASHBOARD_GUIDE.md).
@@ -263,16 +265,20 @@ New-Item -ItemType Directory -Force reports\olap_exports | Out-Null
 
 ### Configuration
 
-The Docker Compose setup starts two services:
+The default Docker Compose service is:
 
 - `postgres-dw`: PostgreSQL 18 database.
-- `batch-loader`: one-off container that creates the warehouse, loads data, validates results, and exports OLAP summaries.
+
+The one-off `batch-loader` is isolated in the `batch` profile. It creates the
+warehouse, loads data, validates results, and exports OLAP summaries only when
+explicitly invoked.
 
 The Docker database uses host port `5434`, leaving a native PostgreSQL installation on port `5432` unaffected.
 
 The database volume is named `earthquake_pg_dw_data`. It preserves database files when containers are stopped or recreated.
 
-Keep credentials in the local `.env` file. Never commit `.env` or real passwords to GitHub.
+Keep credentials in the local `.env` file. Replace the password placeholders
+before first use. Never commit `.env` or real passwords to GitHub.
 
 ### Start the Docker database
 
@@ -289,7 +295,7 @@ Wait until `postgres-dw` reports `Up (healthy)`.
 ### Run the batch ETL pipeline
 
 ```powershell
-docker compose run --rm batch-loader
+docker compose --profile batch run --rm batch-loader
 ```
 
 The loader performs these stages:
@@ -360,7 +366,129 @@ docker compose ps
 To run the batch loader again:
 
 ```powershell
-docker compose run --rm batch-loader
+docker compose --profile batch run --rm batch-loader
 ```
 
 **Important:** Do not use `docker compose down -v` for routine stopping or cleanup. The `-v` option removes named volumes and can delete the Docker warehouse data.
+
+## Docker: distributed Spark and streaming
+
+These are opt-in local demonstrations, separate from the validated batch
+warehouse. Use Docker Desktop in Linux-container mode. Keep the existing
+`earthquake_pg_dw_data` volume and native PostgreSQL service intact. If a local
+`.env` does not exist, copy `.env.example` to `.env` and replace both
+password placeholders with local secrets. Do not overwrite an existing `.env`.
+Check Compose syntax without displaying expanded configuration:
+
+```powershell
+docker compose config --quiet
+```
+
+### Distributed batch with Spark
+
+Run the Spark batch job from the project root:
+
+```powershell
+docker compose --profile distributed run --use-aliases --build --rm spark-batch
+```
+
+Compose starts only the Spark master and worker dependencies for this command;
+it does not run the batch loader. The job reads the existing
+`data/processed/usgs_earthquakes_cleaned.csv` and the read-only annual and
+region-daily OLAP reference exports. It checks unique IDs and required fields,
+reconciles aggregates against both references, writes yearly, monthly-region,
+and region-daily Parquet output, and reads those output datasets back to
+verify row counts. Results live in the separate named volume
+`earthquake_spark_lakehouse_data`; the source CSV, SQL warehouse, and reports
+are not overwritten.
+
+Successful logs include `Annual summary parity PASS`,
+`Region-daily summary parity PASS`, and `Parquet read-back PASS` records.
+Stop the Spark services without deleting their data:
+
+```powershell
+docker compose --profile distributed stop spark-worker spark-master
+```
+
+### Kafka and Spark Structured Streaming
+
+The streaming database and its `earthquake_stream` volume are separate from
+the batch PostgreSQL service. Kafka is a one-node local KRaft broker. Start
+only the broker, streaming database, Spark cluster, and consumer:
+
+```powershell
+docker compose --profile streaming up -d --build kafka postgres-streaming spark-master spark-worker
+docker compose --profile streaming up -d spark-streaming
+```
+
+Send a clearly labelled, one-off synthetic test event (choose a new ID each
+time):
+
+```powershell
+$eventId = "SYNTHETIC-DEMO-$([DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ'))"
+docker compose --profile streaming run --rm usgs-producer --mode synthetic --event-id $eventId
+```
+
+Verify the isolated sink. The `is_synthetic` column distinguishes this
+demonstration event from USGS observations:
+
+```powershell
+docker compose --profile streaming exec -T postgres-streaming sh -c 'psql -X -P pager=off -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT event_id, magnitude, source, is_synthetic FROM streaming.earthquake_events_live ORDER BY ingested_at_utc DESC LIMIT 10;"'
+```
+
+To demonstrate a newer synthetic catalog revision, send the same clearly
+labelled ID with a later update timestamp:
+
+```powershell
+$eventId = "SYNTHETIC-DEMO-REVISION-TEST"
+$baseTime = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+$revisionTime = $baseTime + 1000
+docker compose --profile streaming run --rm usgs-producer --mode synthetic --event-id $eventId --updated-time-ms $baseTime
+docker compose --profile streaming run --rm usgs-producer --mode synthetic --event-id $eventId --updated-time-ms $revisionTime
+```
+
+The streaming sink should still contain one row for that event ID, with the
+later `source_updated_at_utc`. This uses a synthetic record only.
+
+For a one-shot check of the actual USGS feed (without leaving a poller
+running):
+
+```powershell
+docker compose --profile streaming run --rm usgs-producer --mode live --once
+```
+
+Start the live producer only when a live USGS feed is desired:
+
+```powershell
+docker compose --profile streaming up -d usgs-producer
+docker compose --profile streaming logs -f usgs-producer spark-streaming
+```
+
+By default, the producer polls the USGS 4.5+ day GeoJSON feed every 60
+seconds. It stores the most recently acknowledged update per event ID in a
+separate SQLite volume; Spark uses persistent checkpoints and a PostgreSQL
+upsert to tolerate replay and revised event IDs. Invalid messages are written
+to a separate Parquet dead-letter path. The stream sink is not a forecast,
+alert, or replacement for the historical batch archive. The single Kafka
+broker has no high availability.
+
+Stop only the opt-in services you started:
+
+```powershell
+docker compose --profile streaming stop spark-streaming usgs-producer kafka postgres-streaming spark-worker spark-master
+```
+
+All named volumes are retained by `stop`. Do not use `docker compose down -v`.
+The Apache Spark image, Kafka image, and connector versions are pinned in
+`docker-compose.yml`. Citus is not included: the published Citus Docker image
+tags inspected for this project do not include PostgreSQL 18, and the existing
+warehouse must not be downgraded or replaced.
+
+### Focused local tests
+
+The producer validation uses only Python's standard library and does not
+import the dashboard's native numerical packages:
+
+```powershell
+.\.venv-dashboard\Scripts\python.exe -m unittest discover -s tests -v
+```

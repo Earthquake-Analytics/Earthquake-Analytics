@@ -2,29 +2,28 @@
 
 ## Executive decision
 
-For the current Earthquake Analytics snapshot, retain the **existing batch
-architecture**: the USGS catalog extract and preserved CSVs, Python quality
-and analytics jobs, and the PostgreSQL 18 dimensional warehouse. The
-implemented system already supports repeatable validation, event-level and
-daily-region analysis, OLAP exports, and modeling on the current catalog
-volume. A distributed cluster or continuously running stream processor would
-add operational cost and failure modes without a demonstrated present
-workload requirement.
+Retain the **existing PostgreSQL batch warehouse as the authoritative
+historical system**. It remains the validated source for event-level and
+daily-region analysis, OLAP exports, and modeling. Separate local Docker
+prototypes now demonstrate distributed batch processing with Spark and event
+ingestion through Kafka and Spark Structured Streaming. They are runnable
+academic demonstrations, not replacements for the batch warehouse or
+production-ready services.
 
-The distributed and streaming architectures below are **future designs**, not
-implemented project components. Consider distributed processing only if
-measured growth or job runtime exceeds the capacity of the current single
-PostgreSQL/Python workflow. Add streaming only if users require explicitly
-fresh event updates or operational monitoring; it does not replace periodic
-catalog backfill, revision handling, and warehouse reconciliation.
+The prototypes establish functional data flow and reconciliation, but no
+distributed performance benchmark, production availability, cost, or
+service-level objective has been measured. Keep them opt-in and separate.
+Further operational investment is justified only by measured workload growth
+or an explicit freshness requirement.
 
 ## Inspected project state
 
 Evidence was inspected in the actual project files and the local test database:
 
-- The project root has `data`, `src`, `sql`, `reports`, `models`, `notebooks`,
-  `diagrams`, `dashboards`, `streaming`, and `docs`. `diagrams` and
-  `streaming` had no existing implementation artifacts. There is no separate
+- At the pre-implementation baseline, `streaming/` had no implementation
+  artifacts and there were no distributed jobs. The current local prototypes
+  and their verification are documented in the post-audit addendum in
+  `reports/docker_warehouse_current_state_audit.md`. There is no separate
   formal assignment/rubric file in the project root or inspected
   documentation; this evaluation follows the Part J brief supplied by the
   user.
@@ -43,9 +42,10 @@ Evidence was inspected in the actual project files and the local test database:
 - Ten OLAP CSV exports, regression results, Apriori outputs, and Decision Tree
   outputs exist. Power BI documentation and exports exist, but the guide says
   Desktop, connector, authentication, and `.pbix` build have not been tested.
-- No Kafka, Spark, ClickHouse, Grafana, distributed execution engine, or live
-  consumer/producer was found in the inspected project tree. The existing
-  project therefore does not implement Parts D/E infrastructure.
+- The pre-implementation audit found no Kafka, Spark, ClickHouse, Grafana,
+  distributed execution engine, or live consumer/producer in the project
+  tree; the current local prototypes are described in the post-audit evidence
+  below.
 
 ### Database grain relevant to architecture
 
@@ -67,15 +67,14 @@ analytics → visualization progression.
 
 1. [Current batch architecture](../diagrams/part_j_batch_architecture.svg) —
    implemented path, with the current Power BI status marked accurately.
-2. [Proposed distributed batch architecture](../diagrams/part_j_distributed_architecture.svg) —
-   a scale-out option using partitioned ingestion, object storage, Spark,
-   ClickHouse, and BI.
-3. [Proposed streaming architecture](../diagrams/part_j_streaming_architecture.svg) —
-   a future Kafka/Spark Structured Streaming design with durable storage,
-   batch reconciliation, and operational dashboards.
-
-The proposed technologies are examples of one possible design, not required
-packages and not claims of installed or tested software.
+2. [Distributed batch architecture](../diagrams/part_j_distributed_architecture.svg) —
+   a verified local Spark prototype that validates and aggregates the existing
+   CSV, checks OLAP parity, and writes partitioned Parquet. ClickHouse and BI
+   serving are not implemented.
+3. [Streaming architecture](../diagrams/part_j_streaming_architecture.svg) —
+   a verified local Kafka/Spark Structured Streaming prototype with a separate
+   PostgreSQL sink. Grafana, production monitoring, and historical batch
+   reconciliation are not implemented in this path.
 
 ## Measured evidence and comparison method
 
@@ -99,23 +98,26 @@ The following are observations, not estimates:
   groups; daily event sum 14,957; zero mismatches; zero unresolved required
   dimension keys (per the recorded OLAP reconciliation).
 
-There are **no measured Spark/Kafka/ClickHouse comparisons** and no measured
-end-to-end processing/streaming latency, throughput, availability, resource
-cost, or scaling curve. Qualitative future-architecture comparisons below are
-engineering expectations, not test results. Do not compare the single
-PostgreSQL query time directly with theoretical latency claims for another
-stack.
+The Spark prototype processed the 14,957-row input, reconciled annual and
+region-daily aggregates against existing OLAP exports, and read back 2 yearly,
+96 monthly-region, and 1,709 region-daily Parquet groups. The streaming
+prototype published 36 live USGS feed events in a one-shot poll; a repeat poll
+published zero new revisions. A synthetic revision test confirmed that a
+newer revision upserts one current row in the isolated sink. These are
+functional checks, not throughput, latency, availability, resource-cost, or
+scaling measurements. Do not compare the single PostgreSQL query time directly
+with theoretical latency claims for another stack.
 
 ## Trade-off comparison
 
-| Criterion | Current batch: measured/observed | Distributed batch: future design | Real-time/streaming: future design |
+| Criterion | Current batch: measured/observed | Distributed batch: local prototype | Real-time/streaming: local prototype |
 |---|---|---|---|
-| Processing speed | One UTC annual PostgreSQL aggregate executed in 3.776 ms on a warm local cache; this is not an end-to-end pipeline timing. No extraction-to-report runtime was recorded. | Parallel partition processing can improve throughput for sufficiently large inputs or expensive jobs. At the present 14,957-row snapshot, cluster setup and coordination are likely to outweigh compute savings; no benchmark was run. | Can process updates continuously and reduce data freshness delay, but end-to-end latency depends on source update cadence, broker, processing, sink, and dashboard refresh. No latency has been measured. |
-| Latency | Scheduled/manual batch stages; results become available after extraction, curation, load, and report refresh. Exact end-to-end delay is unmeasured. | Usually micro-batch or scheduled batch delivery; freshness depends on schedule and orchestration. No schedule/latency is implemented. | Lower freshness delay is possible when a source emits updates and all services remain healthy. This is a design goal, not a measured SLA. |
-| Scalability | Single PostgreSQL server and local Python jobs are simple and adequate for the observed 14,957 event rows and 35 MB database. Larger data can require indexing, incremental loading, or larger server resources. | Workers and object storage can scale horizontally, subject to partition quality, shuffle cost, and service sizing. There are no current cluster metrics or tested capacity limits. | Kafka partitions and processing workers can scale consumption; partition keys, ordering, state, backpressure, and hot keys constrain scaling. No throughput test exists. |
+| Processing speed | One UTC annual PostgreSQL aggregate executed in 3.776 ms on a warm local cache; this is not an end-to-end pipeline timing. No extraction-to-report runtime was recorded. | Spark local-cluster run passed data-quality checks, OLAP parity, and Parquet read-back. No comparable runtime benchmark was run. | Kafka-to-sink event flow and revision upsert were exercised. No end-to-end latency or throughput was measured. |
+| Latency | Scheduled/manual batch stages; results become available after extraction, curation, load, and report refresh. Exact end-to-end delay is unmeasured. | One-off batch invocation; no scheduler or latency target is implemented. | Feed polling and continuous consumer are implemented locally, but source update cadence and end-to-end freshness are not measured. |
+| Scalability | Single PostgreSQL server and local Python jobs are simple and adequate for the observed 14,957 event rows and 35 MB database. Larger data can require indexing, incremental loading, or larger server resources. | Spark master/worker services and partitioned Parquet output run locally. No scale-out capacity or throughput test exists. | A single local Kafka broker, Spark consumer, and isolated PostgreSQL sink run as a demonstration. No multi-broker or throughput test exists. |
 | Cost | Existing local PostgreSQL and project environment have no measured incremental infrastructure charge. Actual power, administration, storage backup, and maintenance costs were not calculated. | Adds cluster compute, object storage, orchestration, monitoring, and skilled operations. No cloud quote or cost measurement was made. | Adds always-on brokers, stream compute, durable sinks, monitoring, and on-call/recovery work. No cost quote or measurement was made. |
 | Complexity | Lowest of the three. Existing SQL scripts include validation gates, audit, revision history, transaction boundaries, and reconciliation. | Higher: distributed schemas and formats, partition/retry design, scheduling, cluster operations, access control, and cross-system lineage. | Highest: message delivery semantics, duplicates/revisions, late/out-of-order events, checkpoint recovery, replay, retention, alert review, and reconciliation with batch truth. |
-| Reliability | Actual reconciliation is strong for this snapshot (0 daily mismatches and 0 unresolved required keys); batch transaction boundaries make event and aggregate updates atomic. This does not measure uptime or disaster recovery. | Potential worker retry and object durability benefits, but reliability depends on orchestrator, storage, checkpointing, and operations. Not implemented or tested. | Durable queues/replay can protect against temporary sink outages, but duplicate/late/revised events need idempotent handling and the system has more failure points. Not implemented or tested. |
+| Reliability | Actual reconciliation is strong for this snapshot (0 daily mismatches and 0 unresolved required keys); batch transaction boundaries make event and aggregate updates atomic. This does not measure uptime or disaster recovery. | Input checks, aggregate parity checks, and Parquet read-back are implemented. Production orchestration, recovery, access control, and availability are not tested. | Producer revision deduplication, consumer checkpoints, watermarking, invalid-message output, and sink upsert are implemented. Production recovery, high availability, and batch reconciliation are not tested. |
 | Data volume handling | Verified at 14,957 events, 1,709 aggregate rows, 35 MB database size. Suitability above this is not benchmarked. | Better theoretical fit for very large archives or heavy parallel transforms; adoption should follow measured local bottlenecks, not assumed scale. | Best where continuously arriving events and freshness matter. Streaming is not automatically more suitable for a historical, fixed snapshot. |
 
 ### Measurement interpretation
@@ -147,36 +149,31 @@ warehouse and its validation are already working, the workload is
 reproducible, and a distributed or always-on stack has no measured
 justification at this volume.
 
-### Future: add distributed batch only when justified
+### Distributed prototype: keep opt-in
 
-If catalog history expands substantially, benchmark source extraction,
-cleaning, loading, and representative analytical workloads first. If a
-repeatable bottleneck remains after appropriate indexing, incremental
-processing, and query tuning, pilot partitioned files in object storage and
-Spark transformations. Preserve the PostgreSQL dimensional model or create a
-documented serving mart. Reconcile all outputs back to event IDs and regional
-daily aggregates before switching consumers. Require a measured cost/runtime
-benefit and recovery procedure.
+The local Spark job is a reproducible demonstration for the current cleaned
+CSV and selected OLAP references. It writes its own Parquet output and does
+not modify PostgreSQL. Before production use, add workload benchmarks,
+orchestration, durable shared object storage, access controls, monitoring, and
+a tested recovery procedure. Preserve parity checks before any consumer
+migration.
 
-### Future: add streaming only for a freshness requirement
+### Streaming prototype: keep isolated
 
-If the intended product needs a near-real-time view of newly reported or
-updated events, prototype a separate ingestion path with a durable broker and
-idempotent consumer. Preserve raw messages, event IDs, event/update times,
-source metadata, checkpoints, and replay capability. Define late update,
-deduplication, and revision policies. Keep periodic ComCat batch
-reconciliation as the authoritative correction/backfill path. Expose data
-freshness and system lag in any operational dashboard. Do not present event
-count thresholds as earthquake forecasts or warnings.
+The local Kafka producer and Spark consumer demonstrate live-feed ingestion
+and revision-aware upserts into a separate PostgreSQL database. The stream
+sink does not write to or replace the batch warehouse. Before production use,
+add service monitoring, tested disaster recovery and replay, retention and
+security policies, load/latency measurements, and scheduled reconciliation
+against the authoritative batch catalog. Do not present event count thresholds
+as earthquake forecasts or warnings.
 
 ## Conclusion
 
-The evidence supports **batch as the current and recommended architecture**.
-The project has verified data integrity and sufficient warehouse behavior for
-its current scale. Distributed processing is a conditional future option for
-measured volume/compute constraints. Streaming is a conditional future option
-for an explicitly requested freshness use case. Their expected strengths are
-design-level trade-offs only; they are not implemented performance results.
+The evidence supports **batch as the authoritative and recommended
+architecture**, with distributed and streaming as functioning but limited
+local prototypes. Data parity and basic event revision flow were verified;
+no performance advantage or production readiness has been demonstrated.
 
 ## Reproducible read-only checks
 
